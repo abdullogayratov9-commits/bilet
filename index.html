@@ -1,1575 +1,955 @@
 <!DOCTYPE html>
 <html lang="uz" class="scroll-smooth">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SKYWAY UZ | Xalqaro Avia Biletlar va Umra Ziyorati Markazi</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Saidabdulloh — Full-Stack & Frontend Web Developer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Plus Jakarta Sans', 'Inter', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#070b14',
+            slateCard: '#0f172a',
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #f8fafc;
+      overflow-x: hidden;
+    }
 
-    <!-- Google Fonts: Plus Jakarta Sans & Space Grotesk -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+    /* Glassmorphism & depth */
+    .glass {
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+    }
 
-    <!-- Font Awesome Icons -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    .glass-card {
+      background: linear-gradient(145deg, rgba(15, 23, 42, 0.85), rgba(10, 15, 28, 0.92));
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+                  border-color 0.35s ease,
+                  box-shadow 0.35s ease;
+    }
 
-    <!-- Tailwind CSS -->
-    <script src="https://cdn.tailwindcss.com"></script>
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
-                        display: ['"Space Grotesk"', 'sans-serif'],
-                    },
-                    colors: {
-                        sky: {
-                            950: '#040d21',
-                            900: '#0a1936',
-                            800: '#122954',
-                            700: '#1b3b75'
-                        },
-                        gold: {
-                            400: '#fbbf24',
-                            500: '#f59e0b',
-                            600: '#d97706'
-                        }
-                    }
-                }
-            }
-        }
-    </script>
+    .glass-card:hover {
+      transform: translateY(-7px);
+      border-color: rgba(56, 189, 248, 0.45);
+      box-shadow: 0 22px 45px -15px rgba(14, 165, 233, 0.25);
+    }
 
-    <style>
-        /* Custom CSS Animations, Hover Effects & Responsive Styling */
-        body {
-            background-color: #f1f5f9;
-            color: #0f172a;
-            overflow-x: hidden;
-        }
+    /* Reveal animation */
+    .reveal {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.65s ease-out, transform 0.65s ease-out;
+    }
+    .reveal.active {
+      opacity: 1;
+      transform: translateY(0);
+    }
 
-        /* Custom Scrollbar */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #040d21;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #0284c7;
-            border-radius: 4px;
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #f59e0b;
-        }
+    /* Modal transitions */
+    .modal-backdrop {
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .modal-panel {
+      transform: scale(0.95) translateY(12px);
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .modal-backdrop.open .modal-panel {
+      transform: scale(1) translateY(0);
+    }
 
-        /* Aviation & Umrah Gradient Text */
-        .sky-gradient-text {
-            background: linear-gradient(135deg, #38bdf8 0%, #0ea5e9 45%, #fbbf24 100%);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-        }
-
-        /* Animated Clouds & Sky Radar Grid */
-        .aviation-bg {
-            background-image:
-                radial-gradient(circle at 18% 25%, rgba(14, 165, 233, 0.28) 0%, transparent 45%),
-                radial-gradient(circle at 82% 75%, rgba(245, 158, 11, 0.22) 0%, transparent 45%),
-                linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
-            background-size: 100% 100%, 100% 100%, 44px 44px, 44px 44px;
-        }
-
-        /* Smooth Airplane Cruising Animation */
-        @keyframes planeCruise {
-            0%, 100% {
-                transform: translateY(0px) translateX(0px) rotate(-2deg);
-            }
-            50% {
-                transform: translateY(-12px) translateX(6px) rotate(1deg);
-            }
-        }
-        .animate-plane {
-            animation: planeCruise 4.5s ease-in-out infinite;
-        }
-
-        /* Flight Path Dash Animation */
-        @keyframes dashMove {
-            to {
-                stroke-dashoffset: -24;
-            }
-        }
-        .flight-dash {
-            animation: dashMove 1.5s linear infinite;
-        }
-
-        /* Ticket Card Hover Effects */
-        .ticket-card {
-            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease, border-color 0.35s ease;
-        }
-        .ticket-card:hover {
-            transform: translateY(-8px);
-            box-shadow: 0 22px 38px -12px rgba(10, 25, 54, 0.18);
-            border-color: #0284c7;
-        }
-        .ticket-card.umrah-card:hover {
-            border-color: #f59e0b;
-            box-shadow: 0 22px 38px -12px rgba(245, 158, 11, 0.22);
-        }
-        .ticket-card .dest-img {
-            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .ticket-card:hover .dest-img {
-            transform: scale(1.08);
-        }
-
-        /* Button Shine Animation */
-        .btn-sky {
-            position: relative;
-            overflow: hidden;
-            background: linear-gradient(135deg, #0284c7 0%, #0369a1 100%);
-            transition: all 0.3s ease;
-        }
-        .btn-sky:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 12px 24px -6px rgba(2, 132, 199, 0.45);
-        }
-        .btn-sky::after {
-            content: '';
-            position: absolute;
-            top: -50%;
-            left: -70%;
-            width: 25%;
-            height: 200%;
-            background: rgba(255, 255, 255, 0.32);
-            transform: rotate(25deg);
-            transition: left 0.6s ease;
-        }
-        .btn-sky:hover::after {
-            left: 125%;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal {
-            opacity: 0;
-            transform: translateY(26px);
-            transition: all 0.65s cubic-bezier(0.16, 1, 0.3, 1);
-        }
-        .reveal.active {
-            opacity: 1;
-            transform: translateY(0);
-        }
-
-        /* Input Focus Glow */
-        .input-focus:focus {
-            outline: none;
-            border-color: #0284c7;
-            box-shadow: 0 0 0 4px rgba(2, 132, 199, 0.14);
-        }
-    </style>
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 8px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #38bdf8;
+    }
+  </style>
 </head>
-<body class="antialiased selection:bg-sky-600 selection:text-white">
+<body class="antialiased selection:bg-sky-500/30 selection:text-sky-200">
 
-    <!-- Top Info Bar -->
-    <div class="bg-gradient-to-r from-sky-900 via-sky-700 to-amber-600 text-white text-xs sm:text-sm py-2 px-4 font-medium">
-        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center sm:justify-between gap-2">
-            <div class="flex items-center gap-4">
-                <span><i class="fa-solid fa-plane-departure mr-1.5 text-amber-300"></i> Toshkent va barcha viloyatlardan xalqaro reyslar</span>
-                <span class="hidden md:inline text-white/40">|</span>
-                <span class="hidden md:inline"><i class="fa-solid fa-kaaba mr-1.5 text-amber-300"></i> Umra 2026-2027 maxsus to'g'ridan-to'g'ri reyslar</span>
-            </div>
-            <div class="hidden sm:flex items-center gap-2 text-xs font-bold bg-black/25 px-3 py-0.5 rounded-full">
-                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
-                <span>24/7 Onlayn Bron Qilish</span>
-            </div>
+  <!-- Ambient Background Glows -->
+  <div class="fixed inset-0 -z-10 overflow-hidden pointer-events-none">
+    <div class="absolute -top-44 -left-44 w-[520px] h-[520px] bg-sky-500/15 rounded-full blur-[130px]"></div>
+    <div class="absolute top-1/3 -right-44 w-[560px] h-[560px] bg-indigo-600/15 rounded-full blur-[150px]"></div>
+    <div class="absolute -bottom-44 left-1/4 w-[480px] h-[480px] bg-cyan-500/10 rounded-full blur-[130px]"></div>
+  </div>
+
+  <!-- Navbar -->
+  <header class="fixed top-0 inset-x-0 z-40 glass border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between">
+      <a href="#bosh-sahifa" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-sky-400 via-blue-500 to-indigo-600 flex items-center justify-center font-extrabold text-white text-lg shadow-lg shadow-sky-500/25 group-hover:scale-105 transition-transform">
+          S
         </div>
+        <div>
+          <span class="text-xl font-bold tracking-tight text-white block leading-none">Saidabdulloh<span class="text-sky-400">.</span></span>
+          <span class="text-[11px] text-slate-400 font-medium tracking-wider uppercase">Web Developer</span>
+        </div>
+      </a>
+
+      <!-- Desktop Menu -->
+      <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-slate-300">
+        <a href="#bosh-sahifa" class="hover:text-sky-400 transition-colors">Bosh sahifa</a>
+        <a href="#loyihalar" class="hover:text-sky-400 transition-colors">Loyihalar (18)</a>
+        <a href="#xizmatlar" class="hover:text-sky-400 transition-colors">Xizmatlar</a>
+        <a href="#buyurtma" class="hover:text-sky-400 transition-colors">Buyurtma berish</a>
+      </nav>
+
+      <div class="hidden md:flex items-center gap-3">
+        <button type="button" onclick="openOrderModal('Umumiy Web-sayt buyurtmasi')" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white text-sm font-semibold shadow-lg shadow-sky-500/25 hover:shadow-sky-500/40 transition-all active:scale-95">
+          Buyurtma berish
+        </button>
+      </div>
+
+      <!-- Mobile Menu Toggle -->
+      <button id="mobileMenuBtn" aria-label="Menyu" class="md:hidden p-2.5 rounded-xl glass text-slate-200 hover:text-sky-400 transition-colors">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+        </svg>
+      </button>
     </div>
 
-    <!-- Sticky Navbar -->
-    <header class="sticky top-0 z-40 bg-sky-950/95 backdrop-blur-md text-white border-b border-white/10 shadow-xl">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="flex items-center justify-between h-20 gap-4">
-                <!-- Brand Logo -->
-                <a href="#home" class="flex items-center gap-3 group shrink-0">
-                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-sky-500 to-amber-400 flex items-center justify-center text-sky-950 shadow-lg group-hover:scale-105 group-hover:-rotate-3 transition-all duration-300">
-                        <i class="fa-solid fa-plane-up text-xl"></i>
-                    </div>
-                    <div>
-                        <span class="font-display text-xl sm:text-2xl font-bold tracking-tight text-white">SKYWAY <span class="text-amber-400">UZ</span></span>
-                        <p class="text-[10px] uppercase tracking-[0.22em] text-slate-400 -mt-1">Avia & Umra Travel</p>
-                    </div>
-                </a>
+    <!-- Mobile Navigation -->
+    <div id="mobileMenu" class="hidden md:hidden border-t border-white/10 bg-[#070b14]/95 backdrop-blur-xl px-4 py-4 space-y-2.5">
+      <a href="#bosh-sahifa" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400">Bosh sahifa</a>
+      <a href="#loyihalar" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400">Loyihalar (18)</a>
+      <a href="#xizmatlar" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400">Xizmatlar</a>
+      <a href="#buyurtma" class="mobile-link block py-2.5 px-3 rounded-xl text-slate-200 hover:bg-white/5 hover:text-sky-400">Aloqa</a>
+      <button type="button" onclick="openOrderModal('Umumiy Web-sayt buyurtmasi')" class="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-sky-500 to-indigo-600 text-white font-semibold">
+        Buyurtma berish
+      </button>
+    </div>
+  </header>
 
-                <!-- Desktop Search Input -->
-                <div class="hidden md:flex flex-1 max-w-md mx-4">
-                    <div class="relative w-full">
-                        <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                            <i class="fa-solid fa-magnifying-glass text-sm"></i>
-                        </span>
-                        <input type="text" id="desktop-search" placeholder="Davlat yoki shahar qidirish (Germaniya, Umra, Dubay, Istanbul...)"
-                               class="w-full bg-sky-900/90 border border-white/10 rounded-xl pl-10 pr-4 py-2.5 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400 transition-all">
-                    </div>
-                </div>
+  <!-- Hero Section -->
+  <section id="bosh-sahifa" class="pt-32 pb-20 sm:pt-40 sm:pb-24 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-4xl mx-auto reveal active">
+      <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full glass text-xs sm:text-sm font-medium text-sky-300 mb-6 border border-sky-500/25">
+        <span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+        <span>Yangi loyihalar uchun buyurtmalar qabul qilinmoqda</span>
+      </div>
 
-                <!-- Navigation Menu -->
-                <nav class="hidden lg:flex items-center gap-6 text-sm font-medium text-slate-300">
-                    <a href="#home" class="hover:text-amber-400 transition-colors">Bosh sahifa</a>
-                    <a href="#tickets" class="hover:text-amber-400 transition-colors">Barcha Reyslar</a>
-                    <a href="#umrah-highlight" class="hover:text-amber-400 transition-colors">Umra Ziyorati</a>
-                    <a href="#booking" class="hover:text-amber-400 transition-colors">Chipta Olish</a>
-                </nav>
+      <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold tracking-tight text-white leading-[1.1] mb-6">
+        Biznesingiz Uchun <span class="bg-gradient-to-r from-sky-400 via-cyan-300 to-indigo-400 bg-clip-text text-transparent">Kreativ Web-Saytlar</span>
+      </h1>
 
-                <!-- Selected Tickets Button & Mobile Toggle -->
-                <div class="flex items-center gap-2.5">
-                    <button type="button" id="open-drawer-btn"
-                            class="relative flex items-center gap-2.5 px-4 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white text-sm font-bold transition-all shadow-md cursor-pointer">
-                        <i class="fa-solid fa-ticket"></i>
-                        <span class="hidden sm:inline">Tanlangan Biletlar</span>
-                        <span id="nav-ticket-count" class="inline-flex items-center justify-center min-w-[22px] h-[22px] px-1.5 text-xs font-extrabold bg-amber-400 text-sky-950 rounded-full">0</span>
-                    </button>
+      <p class="text-base sm:text-xl text-slate-400 max-w-2xl mx-auto leading-relaxed mb-10">
+        Assalomu alaykum! Men <strong class="text-white font-semibold">Saidabdulloh</strong> — Full-Stack & Frontend dasturchiman. Internet-do'konlar, landing page, bron qilish tizimlari va Telegram bot integratsiyali zamonaviy platformalarni yarataman.
+      </p>
 
-                    <button type="button" id="mobile-menu-btn" aria-label="Menyu"
-                            class="lg:hidden p-2.5 rounded-xl bg-sky-800 hover:bg-sky-700 text-slate-200">
-                        <i class="fa-solid fa-bars text-lg"></i>
-                    </button>
-                </div>
-            </div>
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-4 mb-16">
+        <a href="#loyihalar" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-semibold shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all active:scale-95 flex items-center justify-center gap-2">
+          <span>18 ta loyihani ko'rish</span>
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"/></svg>
+        </a>
+        <button type="button" onclick="openOrderModal('Umumiy Web-sayt buyurtmasi')" class="w-full sm:w-auto px-8 py-4 rounded-2xl glass hover:bg-white/10 text-white font-semibold transition-all active:scale-95 flex items-center justify-center gap-2">
+          <span>Tezkor buyurtma berish</span>
+          <svg class="w-5 h-5 text-sky-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"/></svg>
+        </button>
+      </div>
 
-            <!-- Mobile Search Input -->
-            <div class="md:hidden pb-3">
-                <div class="relative w-full">
-                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                        <i class="fa-solid fa-magnifying-glass text-sm"></i>
-                    </span>
-                    <input type="text" id="mobile-search" placeholder="Davlat yoki shahar qidirish (Germaniya, Umra...)"
-                           class="w-full bg-sky-900 border border-white/10 rounded-xl pl-10 pr-4 py-2 text-sm text-white placeholder-slate-400 focus:outline-none focus:border-amber-400">
-                </div>
-            </div>
-
-            <!-- Mobile Dropdown Links -->
-            <div id="mobile-menu" class="hidden lg:hidden border-t border-white/10 py-3 space-y-1.5">
-                <a href="#home" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-sky-800">Bosh sahifa</a>
-                <a href="#tickets" class="block px-3 py-2 rounded-lg text-sm text-slate-200 hover:bg-sky-800">Barcha Reyslar (Germaniya, Umra, Dubay...)</a>
-                <a href="#umrah-highlight" class="block px-3 py-2 rounded-lg text-sm text-amber-300 hover:bg-sky-800">Umra Ziyorati Paketlari</a>
-                <a href="#booking" class="block px-3 py-2 rounded-lg text-sm bg-sky-600/30 text-sky-300 font-bold">Chipta Buyurtma Qilish</a>
-            </div>
+      <!-- Key Metrics -->
+      <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 sm:gap-6 max-w-3xl mx-auto">
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl sm:text-4xl font-extrabold text-white mb-1">18+</div>
+          <div class="text-sm text-slate-400">Ishlaydigan Real Loyihalar</div>
         </div>
-    </header>
-
-    <!-- Hero Section -->
-    <section id="home" class="bg-sky-950 aviation-bg text-white py-16 sm:py-24 relative overflow-hidden">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="grid lg:grid-cols-12 gap-10 items-center">
-                <div class="lg:col-span-7 space-y-6">
-                    <div class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-amber-500/15 border border-amber-400/30 text-amber-300 text-xs sm:text-sm font-semibold">
-                        <i class="fa-solid fa-earth-americas"></i>
-                        <span>Dunyo bo'ylab 25+ yo'nalish • To'g'ridan-to'g'ri va qulay reyslar</span>
-                    </div>
-
-                    <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold leading-tight">
-                        Dunyo Eshiklari va <br>
-                        <span class="sky-gradient-text">Muqaddas Umra Sari</span>
-                    </h1>
-
-                    <p class="text-slate-300 text-base sm:text-lg max-w-2xl leading-relaxed">
-                        <strong>Germaniya (Berlin, Frankfurt)</strong>, <strong>Umra Ziyorati (Madina, Makka)</strong>, <strong>Turkiya, Dubay, Rossiya, Janubiy Koreya, AQSh</strong> va boshqa barcha davlatlarga eng qulay narxdagi avia biletlar. Uchish soati va parvoz davomiyligini oldindan ko'ring!
-                    </p>
-
-                    <div class="flex flex-wrap items-center gap-4 pt-2">
-                        <a href="#tickets" class="btn-sky text-white font-bold px-7 py-4 rounded-2xl flex items-center gap-3 text-sm sm:text-base shadow-xl">
-                            <i class="fa-solid fa-plane-departure"></i>
-                            <span>Biletlarni Ko'rish</span>
-                        </a>
-                        <a href="#booking" class="px-7 py-4 rounded-2xl bg-amber-500 hover:bg-amber-400 text-sky-950 font-extrabold text-sm sm:text-base transition-all flex items-center gap-2.5 shadow-lg">
-                            <i class="fa-solid fa-ticket"></i>
-                            <span>Chipta Band Qilish</span>
-                        </a>
-                    </div>
-
-                    <!-- Key Statistics -->
-                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-white/10 max-w-lg">
-                        <div>
-                            <p class="font-display text-2xl sm:text-3xl font-bold text-sky-400">15+</p>
-                            <p class="text-xs sm:text-sm text-slate-400">Davlat Yo'nalishlari</p>
-                        </div>
-                        <div>
-                            <p class="font-display text-2xl sm:text-3xl font-bold text-amber-400">100%</p>
-                            <p class="text-xs sm:text-sm text-slate-400">Rasmiy Aviachipta</p>
-                        </div>
-                        <div>
-                            <p class="font-display text-2xl sm:text-3xl font-bold text-emerald-400">24/7</p>
-                            <p class="text-xs sm:text-sm text-slate-400">Tezkor Rasmiylashtirish</p>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Animated Flight Boarding Pass Preview -->
-                <div class="lg:col-span-5">
-                    <div class="relative rounded-3xl bg-gradient-to-b from-sky-800/90 to-sky-900/95 p-6 border border-white/15 shadow-2xl animate-plane">
-                        <div class="relative rounded-2xl overflow-hidden h-60 bg-sky-950 mb-5">
-                            <img src="https://images.unsplash.com/photo-1436491865332-7a61a109cc05?auto=format&fit=crop&w=900&q=80"
-                                 alt="Xalqaro Samolyot Parvozi"
-                                 onerror="this.src='https://placehold.co/800x500/0a1936/38bdf8?text=SKYWAY+UZ+AIRLINES'"
-                                 class="w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-sky-950 via-transparent to-black/20"></div>
-                            <span class="absolute top-3 left-3 px-3 py-1 rounded-lg bg-amber-500 text-sky-950 text-xs font-extrabold shadow">
-                                🕋 UMRA & 🇩🇪 GERMANIYA REYSLARI
-                            </span>
-                            <div class="absolute bottom-3 left-4 right-4 flex items-center justify-between text-white">
-                                <div>
-                                    <span class="text-[11px] uppercase tracking-wider text-sky-300">Jo'nash aeroporti</span>
-                                    <p class="font-bold text-sm">Toshkent (TAS) → Dunyo</p>
-                                </div>
-                                <span class="px-2.5 py-1 rounded-lg bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-xs font-bold">
-                                    Joylar mavjud
-                                </span>
-                            </div>
-                        </div>
-
-                        <!-- Mini Boarding Pass Visual -->
-                        <div class="bg-sky-950/90 rounded-2xl p-4 border border-white/10 flex items-center justify-between gap-3">
-                            <div>
-                                <span class="text-xs text-slate-400">Toshkent</span>
-                                <p class="font-display text-xl font-bold text-white">TAS</p>
-                                <span class="text-[11px] text-amber-400 font-semibold">Uchish: 08:30</span>
-                            </div>
-                            <div class="flex-1 flex flex-col items-center px-2">
-                                <span class="text-[11px] text-sky-300 font-semibold mb-1">6 soat 45 daq</span>
-                                <div class="w-full flex items-center gap-1 text-sky-400">
-                                    <span class="w-2 h-2 rounded-full bg-sky-400"></span>
-                                    <div class="flex-1 border-t-2 border-dashed border-sky-400/60"></div>
-                                    <i class="fa-solid fa-plane text-amber-400 text-sm"></i>
-                                    <div class="flex-1 border-t-2 border-dashed border-sky-400/60"></div>
-                                    <span class="w-2 h-2 rounded-full bg-amber-400"></span>
-                                </div>
-                                <span class="text-[10px] text-slate-400 mt-1">To'g'ridan-to'g'ri reys</span>
-                            </div>
-                            <div class="text-right">
-                                <span class="text-xs text-slate-400">Frankfurt / Jidda</span>
-                                <p class="font-display text-xl font-bold text-amber-400">FRA / JED</p>
-                                <span class="text-[11px] text-emerald-400 font-semibold">Bagaj: 30 kg</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl sm:text-4xl font-extrabold text-sky-400 mb-1">100%</div>
+          <div class="text-sm text-slate-400">Mobil & Desktop Moslashuv</div>
         </div>
-    </section>
-
-    <!-- Umrah Special Highlight Banner -->
-    <section id="umrah-highlight" class="py-10 bg-gradient-to-r from-amber-50 via-white to-sky-50 border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="rounded-3xl bg-gradient-to-r from-sky-950 via-sky-900 to-amber-900 p-6 sm:p-8 text-white shadow-xl flex flex-col lg:flex-row items-center justify-between gap-6 reveal">
-                <div class="flex items-start sm:items-center gap-4">
-                    <div class="w-14 h-14 rounded-2xl bg-amber-400/20 border border-amber-400/40 text-amber-400 flex items-center justify-center text-2xl shrink-0">
-                        <i class="fa-solid fa-kaaba"></i>
-                    </div>
-                    <div>
-                        <span class="px-2.5 py-0.5 rounded-full bg-amber-400 text-sky-950 text-[11px] font-extrabold uppercase tracking-wider">Maxsus Ziyorat</span>
-                        <h2 class="font-display text-xl sm:text-2xl font-bold mt-1">Umra Ziyorati — Toshkentdan Jidda va Madinaga To'g'ridan-to'g'ri Reyslar</h2>
-                        <p class="text-slate-300 text-xs sm:text-sm mt-1">
-                            Uchish vaqti: <strong>06:15</strong> va <strong>22:40</strong> | Parvoz davomiyligi: <strong>5 soat 20 daqiqa</strong> | Zam-zam suvi (5L) va 30 kg bagaj kiritilgan.
-                        </p>
-                    </div>
-                </div>
-                <button type="button" onclick="filterByCategory('umrah')" class="px-6 py-3.5 rounded-2xl bg-amber-400 hover:bg-amber-300 text-sky-950 font-extrabold text-sm shrink-0 transition-all cursor-pointer shadow-lg">
-                    Umra Biletlarini Ko'rish <i class="fa-solid fa-arrow-right ml-1.5"></i>
-                </button>
-            </div>
+        <div class="glass-card rounded-2xl p-6 text-center">
+          <div class="text-3xl sm:text-4xl font-extrabold text-indigo-400 mb-1">24/7</div>
+          <div class="text-sm text-slate-400">Telegram Bot Integratsiya</div>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    <!-- Flight Tickets Catalog Section -->
-    <section id="tickets" class="py-16 sm:py-24">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Section Header -->
-            <div class="text-center max-w-3xl mx-auto mb-10 reveal">
-                <span class="text-sky-600 text-xs font-extrabold uppercase tracking-[0.22em]">Avia Reyslar Jadvali</span>
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900 mt-2">
-                    Barcha Davlatlarga <span class="text-sky-600">Avia Biletlar</span>
-                </h2>
-                <p class="text-slate-600 mt-3 text-sm sm:text-base">
-                    Har bir biletda <strong>uchish soati</strong>, <strong>necha soatda yetib borishi</strong> va <strong>narxi</strong> aniq ko'rsatilgan. O'zingizga kerakli yo'nalishni tanlang!
-                </p>
-            </div>
+  <!-- Projects Portfolio Section -->
+  <section id="loyihalar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-6 mb-10 reveal">
+      <div>
+        <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Portfolio To'plami</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Barcha Loyihalarim (18 ta)</h2>
+        <p class="text-slate-400 mt-2 max-w-xl">Har bir loyihani jonli ko'rishingiz yoki o'zingiz uchun shunga o'xshash sayt buyurtma qilishingiz mumkin.</p>
+      </div>
 
-            <!-- Region Filter Tabs -->
-            <div class="flex flex-wrap items-center justify-center gap-2.5 mb-10 reveal" id="region-tabs">
-                <button type="button" data-region="all" class="region-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-sky-600 text-white shadow-md transition-all cursor-pointer">
-                    🌍 Barcha Davlatlar
-                </button>
-                <button type="button" data-region="umrah" class="region-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-amber-700 border border-amber-300 hover:bg-amber-50 transition-all cursor-pointer">
-                    🕋 Umra Ziyorati (Saudiya)
-                </button>
-                <button type="button" data-region="europe" class="region-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer">
-                    🇩🇪 Germaniya & Yevropa
-                </button>
-                <button type="button" data-region="asia" class="region-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer">
-                    🇦🇪 Dubay, Turkiya & Osiyo
-                </button>
-                <button type="button" data-region="cis" class="region-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer">
-                    🇷🇺 Rossiya & MDH
-                </button>
-                <button type="button" data-region="usa" class="region-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-all cursor-pointer">
-                    🇺🇸 AQSh (Nyu-York)
-                </button>
-            </div>
-
-            <!-- Tickets Grid -->
-            <div id="tickets-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7">
-                <!-- Flight Ticket Cards injected dynamically via JS -->
-            </div>
-
-            <!-- Empty Search Result State -->
-            <div id="no-tickets-found" class="hidden text-center py-16 bg-white rounded-3xl border border-slate-200">
-                <i class="fa-solid fa-plane-slash text-4xl text-slate-300 mb-3"></i>
-                <h3 class="text-lg font-bold text-slate-800">Bunday yo'nalishdagi bilet topilmadi</h3>
-                <p class="text-sm text-slate-500 mt-1">Qidiruv so'zini o'zgartiring yoki barcha davlatlarni ko'ring.</p>
-                <button type="button" id="reset-search-btn" class="mt-4 px-5 py-2.5 rounded-xl bg-sky-600 text-white text-sm font-bold hover:bg-sky-500 cursor-pointer">
-                    Barcha biletlarni ko'rsatish
-                </button>
-            </div>
+      <!-- Search + Category Filters -->
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
+        <div class="relative">
+          <input type="text" id="projectSearch" placeholder="Loyiha qidirish..." class="w-full sm:w-56 pl-10 pr-4 py-2.5 rounded-xl glass text-sm text-white placeholder-slate-400 focus:outline-none focus:border-sky-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
         </div>
-    </section>
-
-    <!-- Booking & Customer Information Form Section -->
-    <section id="booking" class="py-16 sm:py-24 bg-sky-950 aviation-bg text-white relative overflow-hidden">
-        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-            <div class="text-center max-w-2xl mx-auto mb-12 reveal">
-                <span class="text-amber-400 text-xs font-extrabold uppercase tracking-[0.22em]">Onlayn Chipta Rasmiylashtirish</span>
-                <h2 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold mt-2">
-                    Yo'lovchi Ma'lumotlarini <span class="text-sky-400">To'ldiring</span>
-                </h2>
-                <p class="text-slate-300 mt-3 text-sm sm:text-base">
-                    Ismingiz, familyangiz, telefon raqamingiz va yashash shahringizni kiriting. Harid qilingan biletlar chap oynada avtomatik hisoblanadi.
-                </p>
-            </div>
-
-            <div class="grid lg:grid-cols-12 gap-8 items-start">
-                <!-- Left Column: Selected Tickets Summary ("Qanday narsani harid qilgani") -->
-                <div class="lg:col-span-5 bg-sky-900/95 rounded-3xl p-6 sm:p-7 border border-white/15 shadow-2xl reveal">
-                    <div class="flex items-center justify-between pb-4 border-b border-white/10">
-                        <div class="flex items-center gap-2.5">
-                            <i class="fa-solid fa-ticket text-amber-400 text-lg"></i>
-                            <h3 class="text-lg font-bold text-white">Harid Qilingan Biletlar</h3>
-                        </div>
-                        <button type="button" id="clear-tickets-btn" class="hidden text-xs text-red-400 hover:text-red-300 font-semibold cursor-pointer">
-                            Tozalash
-                        </button>
-                    </div>
-
-                    <!-- Quick Ticket Selector -->
-                    <div class="mt-4">
-                        <label for="quick-ticket-select" class="block text-xs text-slate-300 mb-1.5">Ro'yxatdan tez bilet qo'shish:</label>
-                        <div class="flex gap-2">
-                            <select id="quick-ticket-select" class="w-full bg-sky-950 border border-white/15 rounded-xl px-3 py-2.5 text-xs sm:text-sm text-white focus:outline-none focus:border-amber-400">
-                                <option value="">-- Davlat / Reysni tanlang --</option>
-                            </select>
-                            <button type="button" id="quick-add-btn" aria-label="Bilet qo'shish" class="px-4 py-2.5 rounded-xl bg-amber-400 hover:bg-amber-300 text-sky-950 font-extrabold text-sm shrink-0 transition-colors cursor-pointer">
-                                <i class="fa-solid fa-plus"></i>
-                            </button>
-                        </div>
-                    </div>
-
-                    <!-- Selected Tickets List -->
-                    <div id="selected-tickets-container" class="mt-5 space-y-3 max-h-[350px] overflow-y-auto pr-1">
-                        <div id="empty-tickets-msg" class="text-center py-10 px-4 rounded-2xl bg-sky-950/70 border border-dashed border-white/15">
-                            <i class="fa-solid fa-plane-departure text-3xl text-slate-500 mb-2"></i>
-                            <p class="text-sm text-slate-300">Hali hech qanday avia bilet tanlanmagan.</p>
-                            <a href="#tickets" class="inline-block mt-2 text-xs text-amber-400 hover:underline font-semibold">
-                                Yuqoridagi ro'yxatdan bilet tanlang ↑
-                            </a>
-                        </div>
-                    </div>
-
-                    <!-- Total Calculation -->
-                    <div class="mt-6 pt-4 border-t border-white/10 space-y-2">
-                        <div class="flex justify-between text-sm text-slate-300">
-                            <span>Jami yo'lovchilar / biletlar:</span>
-                            <span id="summary-ticket-count" class="text-white font-bold">0 ta bilet</span>
-                        </div>
-                        <div class="flex justify-between text-sm text-slate-300">
-                            <span>Qo'l yuki va bagaj:</span>
-                            <span class="text-emerald-400 font-semibold">Kiritilgan (23-30 kg)</span>
-                        </div>
-                        <div class="flex justify-between items-center pt-3 border-t border-white/10">
-                            <span class="text-base font-bold text-white">Umumiy summa:</span>
-                            <span id="summary-total-price" class="text-xl sm:text-2xl font-extrabold text-amber-400">0 so'm</span>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Right Column: Passenger Details Form -->
-                <div class="lg:col-span-7 bg-white text-slate-900 rounded-3xl p-6 sm:p-8 shadow-2xl reveal">
-                    <form id="flight-booking-form" novalidate class="space-y-5">
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <!-- Ism (Alohida) -->
-                            <div>
-                                <label for="firstName" class="block text-sm font-bold text-slate-700 mb-2">
-                                    Ismingiz (Lotin harflarida) <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                        <i class="fa-regular fa-user"></i>
-                                    </span>
-                                    <input type="text" id="firstName" name="firstName" autocomplete="given-name"
-                                           placeholder="Masalan: Azizbek"
-                                           class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3.5 text-slate-900 placeholder-slate-400 text-sm input-focus transition-all">
-                                </div>
-                                <p id="error-firstName" class="text-xs text-red-600 mt-1.5 hidden font-medium">Iltimos, ismingizni faqat harflar bilan kiriting.</p>
-                            </div>
-
-                            <!-- Familya (Alohida) -->
-                            <div>
-                                <label for="lastName" class="block text-sm font-bold text-slate-700 mb-2">
-                                    Familyangiz (Lotin harflarida) <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400">
-                                        <i class="fa-regular fa-id-card"></i>
-                                    </span>
-                                    <input type="text" id="lastName" name="lastName" autocomplete="family-name"
-                                           placeholder="Masalan: Rahimov"
-                                           class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-4 py-3.5 text-slate-900 placeholder-slate-400 text-sm input-focus transition-all">
-                                </div>
-                                <p id="error-lastName" class="text-xs text-red-600 mt-1.5 hidden font-medium">Iltimos, familyangizni faqat harflar bilan kiriting.</p>
-                            </div>
-                        </div>
-
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <!-- Telefon Raqam (+998) -->
-                            <div>
-                                <label for="phone" class="block text-sm font-bold text-slate-700 mb-2">
-                                    Telefon raqamingiz <span class="text-red-500">*</span>
-                                </label>
-                                <div class="flex rounded-xl bg-slate-50 border border-slate-300 overflow-hidden focus-within:border-sky-600 focus-within:ring-4 focus-within:ring-sky-600/15 transition-all">
-                                    <span class="inline-flex items-center px-3.5 bg-slate-200/85 text-slate-800 font-extrabold text-sm border-r border-slate-300 select-none">
-                                        🇺🇿 +998
-                                    </span>
-                                    <input type="tel" id="phone" name="phone" inputmode="numeric" maxlength="12"
-                                           placeholder="90 123 45 67"
-                                           class="w-full bg-transparent px-3.5 py-3.5 text-slate-900 placeholder-slate-400 text-sm font-semibold focus:outline-none">
-                                </div>
-                                <p id="error-phone" class="text-xs text-red-600 mt-1.5 hidden font-medium">Telefon raqam 9 ta raqamdan iborat bo'lishi kerak (masalan: 90 123 45 67).</p>
-                            </div>
-
-                            <!-- Manzil (O'zbekistonning hamma shaharlari) -->
-                            <div>
-                                <label for="city" class="block text-sm font-bold text-slate-700 mb-2">
-                                    Manzil (Shahringiz) <span class="text-red-500">*</span>
-                                </label>
-                                <div class="relative">
-                                    <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-sky-600 pointer-events-none">
-                                        <i class="fa-solid fa-location-dot"></i>
-                                    </span>
-                                    <select id="city" name="city"
-                                            class="w-full bg-slate-50 border border-slate-300 rounded-xl pl-10 pr-8 py-3.5 text-slate-900 text-sm font-medium input-focus appearance-none cursor-pointer">
-                                        <option value="">-- Shaharni tanlang --</option>
-                                        <option value="Toshkent shahri">Toshkent shahri</option>
-                                        <option value="Toshkent viloyati">Toshkent viloyati</option>
-                                        <option value="Andijon">Andijon</option>
-                                        <option value="Farg'ona">Farg'ona</option>
-                                        <option value="Namangan">Namangan</option>
-                                        <option value="Samarqand">Samarqand</option>
-                                        <option value="Buxoro">Buxoro</option>
-                                        <option value="Xiva">Xiva</option>
-                                        <option value="Urganch (Xorazm)">Urganch (Xorazm)</option>
-                                        <option value="Qarshi (Qashqadaryo)">Qarshi (Qashqadaryo)</option>
-                                        <option value="Termiz (Surxondaryo)">Termiz (Surxondaryo)</option>
-                                        <option value="Navoiy">Navoiy</option>
-                                        <option value="Jizzax">Jizzax</option>
-                                        <option value="Guliston (Sirdaryo)">Guliston (Sirdaryo)</option>
-                                        <option value="Nukus (Qoraqalpog'iston)">Nukus (Qoraqalpog'iston)</option>
-                                        <option value="Qo'qon">Qo'qon</option>
-                                        <option value="Marg'ilon">Marg'ilon</option>
-                                        <option value="Chirchiq">Chirchiq</option>
-                                        <option value="Olmaliq">Olmaliq</option>
-                                        <option value="Angren">Angren</option>
-                                        <option value="Shahrisabz">Shahrisabz</option>
-                                        <option value="Denov">Denov</option>
-                                        <option value="Zarafshon">Zarafshon</option>
-                                        <option value="Bekobod">Bekobod</option>
-                                    </select>
-                                    <span class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-500 pointer-events-none">
-                                        <i class="fa-solid fa-chevron-down text-xs"></i>
-                                    </span>
-                                </div>
-                                <p id="error-city" class="text-xs text-red-600 mt-1.5 hidden font-medium">Iltimos, shahringizni tanlang.</p>
-                            </div>
-                        </div>
-
-                        <!-- Travel Date & Additional Notes -->
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
-                            <div>
-                                <label for="flightDate" class="block text-sm font-bold text-slate-700 mb-2">
-                                    Uchish sanasi (ixtiyoriy)
-                                </label>
-                                <input type="date" id="flightDate" name="flightDate"
-                                       class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 text-sm input-focus transition-all">
-                            </div>
-                            <div>
-                                <label for="passengerNote" class="block text-sm font-bold text-slate-700 mb-2">
-                                    Qo'shimcha izoh (ixtiyoriy)
-                                </label>
-                                <input type="text" id="passengerNote" name="passengerNote"
-                                       placeholder="Masalan: Zagran pasport tayyor..."
-                                       class="w-full bg-slate-50 border border-slate-300 rounded-xl px-4 py-3 text-slate-900 placeholder-slate-400 text-sm input-focus transition-all">
-                            </div>
-                        </div>
-
-                        <!-- Empty Cart Error Alert -->
-                        <div id="error-tickets" class="hidden p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-700 text-xs font-semibold flex items-center gap-2.5">
-                            <i class="fa-solid fa-circle-exclamation text-red-600 text-base"></i>
-                            <span>Iltimos, avval yuqoridagi ro'yxatdan kamida bitta avia biletni tanlang!</span>
-                        </div>
-
-                        <!-- Submit Button -->
-                        <button type="submit" id="submit-booking-btn"
-                                class="w-full btn-sky text-white font-extrabold text-base py-4 rounded-2xl flex items-center justify-center gap-3 shadow-lg cursor-pointer">
-                            <i class="fa-solid fa-plane-circle-check"></i>
-                            <span>Chiptani Band Qilish va Buyurtma Berish</span>
-                        </button>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- Footer -->
-    <footer class="bg-sky-950 border-t border-white/10 text-slate-400 py-10">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4">
-            <div class="flex items-center gap-2.5">
-                <div class="w-9 h-9 rounded-xl bg-sky-600 flex items-center justify-center text-white">
-                    <i class="fa-solid fa-plane-up"></i>
-                </div>
-                <span class="font-display text-lg font-bold text-white">SKYWAY UZ</span>
-            </div>
-            <p class="text-xs sm:text-sm text-center">
-                &copy; 2026 SKYWAY UZ AVIA & UMRA TRAVEL. Barcha xalqaro avia yo'nalishlar va Umra chiptalari.
-            </p>
-            <a href="#home" class="w-10 h-10 rounded-full bg-sky-800 hover:bg-sky-600 text-white flex items-center justify-center transition-colors" aria-label="Yuqoriga">
-                <i class="fa-solid fa-arrow-up"></i>
-            </a>
-        </div>
-    </footer>
-
-    <!-- Slide-Over Selected Tickets Drawer -->
-    <div id="drawer-overlay" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-xs">
-        <div id="tickets-drawer" class="fixed top-0 right-0 h-full w-full max-w-md bg-white shadow-2xl flex flex-col justify-between transform translate-x-full transition-transform duration-300">
-            <div class="p-5 border-b border-slate-200 flex items-center justify-between bg-sky-950 text-white">
-                <div class="flex items-center gap-2.5">
-                    <i class="fa-solid fa-ticket text-amber-400"></i>
-                    <h3 class="font-bold text-lg">Tanlangan Avia Biletlar</h3>
-                </div>
-                <button type="button" id="close-drawer-btn" class="w-9 h-9 rounded-xl bg-white/10 hover:bg-white/20 flex items-center justify-center text-white cursor-pointer">
-                    <i class="fa-solid fa-xmark"></i>
-                </button>
-            </div>
-
-            <div id="drawer-tickets-list" class="flex-1 overflow-y-auto p-5 space-y-3">
-                <!-- Drawer ticket rows injected via JS -->
-            </div>
-
-            <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
-                <div class="flex justify-between items-center">
-                    <span class="text-sm font-semibold text-slate-600">Jami summa:</span>
-                    <span id="drawer-total-price" class="text-xl font-extrabold text-sky-600">0 so'm</span>
-                </div>
-                <a href="#booking" id="drawer-go-booking" class="w-full btn-sky text-white font-bold py-3.5 rounded-xl flex items-center justify-center gap-2">
-                    <span>Rasmiylashtirishga o'tish</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-            </div>
-        </div>
+      </div>
     </div>
 
-    <!-- Custom Boarding Pass Receipt Modal -->
-    <div id="receipt-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
-        <div id="receipt-modal-box" class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl transform scale-95 opacity-0 transition-all">
-            <div class="text-center">
-                <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto mb-4 text-3xl">
-                    <i class="fa-solid fa-plane-circle-check"></i>
-                </div>
-                <h3 class="font-display text-2xl font-bold text-slate-900">Bilet Buyurtmangiz Qabul Qilindi!</h3>
-                <p class="text-slate-600 text-sm mt-2">
-                    Ma'lumotlaringiz va tanlagan reyslaringiz muvaffaqiyatli yuborildi. Operatorlarimiz tez orada siz bilan bog'lanishadi.
-                </p>
-            </div>
-
-            <div id="receipt-content" class="mt-5 p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-700 space-y-2 max-h-64 overflow-y-auto">
-                <!-- Receipt summary injected via JS -->
-            </div>
-
-            <button type="button" id="close-modal-btn" class="mt-6 w-full btn-sky text-white font-bold py-3.5 rounded-xl cursor-pointer">
-                Yopish
-            </button>
-        </div>
+    <!-- Filter Pills -->
+    <div id="filterTabs" class="flex flex-wrap gap-2.5 mb-10 reveal">
+      <button data-filter="all" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold bg-sky-500 text-white shadow-lg shadow-sky-500/25 transition-all">Barchasi (18)</button>
+      <button data-filter="ecommerce" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">Do'konlar & E-commerce</button>
+      <button data-filter="services" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">Xizmatlar & Bron</button>
+      <button data-filter="auto-realty" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">Avto & Ko'chmas Mulk</button>
+      <button data-filter="edu-gaming" class="filter-btn px-4 py-2 rounded-xl text-sm font-semibold glass text-slate-300 hover:text-white hover:bg-white/10 transition-all">Ta'lim & O'yinlar</button>
     </div>
 
-    <!-- Toast Notification -->
-    <div id="toast" class="fixed bottom-5 right-5 z-50 translate-y-24 opacity-0 transition-all duration-300 pointer-events-none">
-        <div class="bg-sky-950 border border-amber-400/50 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3">
-            <span class="w-7 h-7 rounded-lg bg-amber-400 text-sky-950 flex items-center justify-center text-xs font-extrabold">
-                <i class="fa-solid fa-check"></i>
+    <!-- Projects Grid -->
+    <div id="projectsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+      <!-- Rendered dynamically by JS -->
+    </div>
+  </section>
+
+  <!-- Services Section -->
+  <section id="xizmatlar" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+    <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+      <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Xizmatlar</span>
+      <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">Nimalarni Taklif Qilaman?</h2>
+      <p class="text-slate-400 mt-3">Har bir loyiha zamonaviy dizayn, yuqori tezlik va foydalanuvchi qulayligi asosida tayyorlanadi.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 reveal">
+      <div class="glass-card rounded-2xl p-8">
+        <div class="w-12 h-12 rounded-xl bg-sky-500/15 text-sky-400 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.75 17L9 20l-1 1h8l-1-1-.75-3M3 13h18M5 17h14a2 2 0 002-2V5a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Landing Page & Korporativ</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Kompaniya, o'quv markaz, maktab va shaxsiy brendlar uchun mijoz jalb qiluvchi zamonaviy saytlar.</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8">
+        <div class="w-12 h-12 rounded-xl bg-indigo-500/15 text-indigo-400 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 11V7a4 4 0 00-8 0v4M5 9h14l1 12H4L5 9z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Internet Do'konlar</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Kiyim-kechak, texnika, parfyumeriya, apteka va fast-food bizneslari uchun qulay onlayn savdo tizimi.</p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-8">
+        <div class="w-12 h-12 rounded-xl bg-emerald-500/15 text-emerald-400 flex items-center justify-center mb-5">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 18h.01M8 21h8a2 2 0 002-2V5a2 2 0 00-2-2H8a2 2 0 00-2 2v14a2 2 0 002 2z"/></svg>
+        </div>
+        <h3 class="text-xl font-bold text-white mb-2">Telegram Bot & Bron Tizimlari</h3>
+        <p class="text-slate-400 text-sm leading-relaxed">Sartaroshxona, kasalxona, bilet kassasi va avto-portallar uchun avtomatlashtirilgan Telegram buyurtmalar.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Main Contact / Order Section -->
+  <section id="buyurtma" class="py-20 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto">
+    <div class="glass rounded-3xl p-6 sm:p-10 md:p-12 border border-white/10 shadow-2xl reveal">
+      <div class="text-center mb-8">
+        <span class="text-sky-400 font-semibold text-sm uppercase tracking-wider">Buyurtma Berish</span>
+        <h2 class="text-3xl sm:text-4xl font-extrabold text-white mt-2">O'z Loyihangizni Boshlang</h2>
+        <p class="text-slate-400 mt-2 text-sm sm:text-base">Ma'lumotlaringizni to'ldiring — barcha buyurtmalar to'g'ridan-to'g'ri Telegram botga yuboriladi.</p>
+      </div>
+
+      <div id="mainFormContainer"></div>
+    </div>
+  </section>
+
+  <!-- Universal Order Modal -->
+  <div id="orderModal" class="modal-backdrop fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div class="modal-panel glass rounded-3xl w-full max-w-2xl max-h-[92vh] overflow-y-auto p-6 sm:p-8 border border-white/15 shadow-2xl relative">
+      <button type="button" onclick="closeOrderModal()" aria-label="Yopish" class="absolute top-5 right-5 w-10 h-10 rounded-xl glass hover:bg-white/10 flex items-center justify-center text-slate-300 hover:text-white transition-colors">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+
+      <div class="mb-6 pr-10">
+        <span class="text-sky-400 font-semibold text-xs uppercase tracking-wider">Tezkor Buyurtma</span>
+        <h3 class="text-2xl sm:text-3xl font-extrabold text-white mt-1">Loyiha Buyurtma Qilish</h3>
+        <p class="text-slate-400 text-sm mt-1">Tanlangan yo'nalish bo'yicha ma'lumotlaringizni qoldiring.</p>
+      </div>
+
+      <div id="modalFormContainer"></div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="border-t border-white/10 py-10 px-4 text-center text-slate-500 text-sm">
+    <p>&copy; <span id="year"></span> <strong class="text-slate-300">Saidabdulloh</strong>. Barcha huquqlar himoyalangan.</p>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="fixed bottom-6 right-6 z-50 hidden max-w-sm w-full glass rounded-2xl p-4 border shadow-2xl transition-all duration-300 transform translate-y-4 opacity-0">
+    <div class="flex items-start gap-3">
+      <div id="toastIcon" class="mt-0.5"></div>
+      <div class="flex-1">
+        <h4 id="toastTitle" class="text-sm font-bold text-white"></h4>
+        <p id="toastMessage" class="text-xs text-slate-300 mt-0.5"></p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Set Footer Year
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Mobile Menu Logic
+    const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    mobileMenuBtn.addEventListener('click', () => mobileMenu.classList.toggle('hidden'));
+    document.querySelectorAll('.mobile-link').forEach(link => {
+      link.addEventListener('click', () => mobileMenu.classList.add('hidden'));
+    });
+
+    // Reliable SVG Fallback Generator (Zero broken images ever)
+    function createFallbackSVG(title, badge) {
+      const safeTitle = title.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const safeBadge = badge.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="500" viewBox="0 0 800 500">
+        <defs>
+          <linearGradient id="bg" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stop-color="#0f172a"/>
+            <stop offset="50%" stop-color="#1e293b"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+        </defs>
+        <rect width="800" height="500" fill="url(#bg)"/>
+        <circle cx="680" cy="90" r="140" fill="#38bdf8" fill-opacity="0.15"/>
+        <circle cx="120" cy="420" r="160" fill="#6366f1" fill-opacity="0.18"/>
+        <rect x="60" y="150" width="180" height="34" rx="10" fill="#38bdf8" fill-opacity="0.22"/>
+        <text x="150" y="172" font-family="sans-serif" font-size="15" font-weight="bold" fill="#7dd3fc" text-anchor="middle">${safeBadge}</text>
+        <text x="60" y="245" font-family="sans-serif" font-size="34" font-weight="800" fill="#ffffff">${safeTitle}</text>
+        <text x="60" y="290" font-family="sans-serif" font-size="18" fill="#94a3b8">Saidabdulloh Portfolio • Web Application</text>
+      </svg>`;
+      return 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(svg);
+    }
+
+    // All 18 Projects Dataset
+    const projects = [
+      {
+        title: "Avtomobillar Ko'rgazmasi",
+        category: "auto-realty",
+        badge: "Landing Page",
+        desc: "Zamonaviy avtomobillar ko'rgazmasi va avtosalon taqdimoti uchun premium landing page.",
+        url: "https://avtomabillarkorgazmasi.vercel.app",
+        img: "https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Apple Store Clone",
+        category: "ecommerce",
+        badge: "Apple Sayti",
+        desc: "iPhone, MacBook va Apple gadjetlari uchun minimalist va yuqori tezlikdagi internet-do'kon.",
+        url: "https://abdulloproject.netlify.app",
+        img: "https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Burger Andijon",
+        category: "ecommerce",
+        badge: "Fast Food",
+        desc: "Tezkor ovqatlanish tarmog'i uchun interaktiv menyu va onlayn yetkazib berish sayti.",
+        url: "https://burgerandijon.netlify.app",
+        img: "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Align Academy",
+        category: "edu-gaming",
+        badge: "O'quv Markaz",
+        desc: "Zamonaviy IT va til kurslariga onlayn ro'yxatdan o'tish va o'quv markazi platformasi.",
+        url: "https://align0111.netlify.app",
+        img: "https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Smart Telegram Bot",
+        category: "services",
+        badge: "Telegram Bot",
+        desc: "Mijozlar murojaatlari va buyurtmalarni avtomatik qabul qiluvchi Telegram bot tizimi.",
+        url: "https://align0111.netlify.app",
+        img: "https://images.unsplash.com/photo-1611162617474-5b21e879e113?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Zamonaviy Kasalxona",
+        category: "services",
+        badge: "Kasalxona",
+        desc: "Shifokorlar jadvali, bo'limlar haqida ma'lumot va onlayn navbatga yozilish portali.",
+        url: "https://kasalxona-eosin.vercel.app",
+        img: "https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "PlayHub O'yin Platformasi",
+        category: "edu-gaming",
+        badge: "O'yin Platformasi",
+        desc: "Onlayn o'yinlar, reytinglar va kibersport turnirlari uchun zamonaviy veb-platforma.",
+        url: "https://play-chi-eight.vercel.app/",
+        img: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Onlayn Apteka",
+        category: "ecommerce",
+        badge: "Apteka",
+        desc: "Dori vositalarini tezkor qidirish, narxlarni solishtirish va buyurtma qilish tizimi.",
+        url: "https://apteka-nine.vercel.app",
+        img: "https://images.unsplash.com/photo-1587854692152-cbe660dbde88?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Avto Raqamlar Auktsioni",
+        category: "auto-realty",
+        badge: "Avto Nomer",
+        desc: "Chiroyli avtoraqamlarni hududlar bo'yicha izlash va onlayn buyurtma berish platformasi.",
+        url: "https://raqam-rho.vercel.app",
+        img: "https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Elit Parfyumeriya",
+        category: "ecommerce",
+        badge: "Parfyumeriya",
+        desc: "Original atirlar va kosmetika mahsulotlari uchun hashamatli e-commerce katalog.",
+        url: "https://parfurem0111.netlify.app",
+        img: "https://images.unsplash.com/photo-1541643600914-78b084683601?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Ayollar Kiyim Do'koni",
+        category: "ecommerce",
+        badge: "Ayollar Kiyimlari",
+        desc: "Zamonaviy ayollar liboslari kolleksiyasi, o'lcham tanlash va onlayn savdo do'koni.",
+        url: "https://ayollarkiymi.vercel.app",
+        img: "https://images.unsplash.com/photo-1483985988635-76728e1935b8?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Erkaklar Kiyim Do'koni",
+        category: "ecommerce",
+        badge: "Erkaklar Kiyimlari",
+        desc: "Klassik va casual uslubdagi erkaklar kiyim-kechak va aksessuarlar internet-do'koni.",
+        url: "https://erkaklarkiyimdokonii.vercel.app",
+        img: "https://images.unsplash.com/photo-1490578474895-699cd4e2cf59?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "AvtoE'lon Platformasi",
+        category: "auto-realty",
+        badge: "Avtoelon",
+        desc: "Avtomobil oldi-sotdisi, yoqilg'i turi va texnik holat bo'yicha qulay e'lonlar taxtasi.",
+        url: "https://avtoelon-pi.vercel.app",
+        img: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Ijara Kvartira",
+        category: "auto-realty",
+        badge: "Ko'chmas Mulk",
+        desc: "Shahar bo'ylab kunlik va uzoq muddatli kvartiralarni ijaraga olish qidiruv portali.",
+        url: "https://ijara-rose.vercel.app",
+        img: "https://images.unsplash.com/photo-1560448204-e02f11c3d0e2?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Zamonaviy Maktab Portal",
+        category: "edu-gaming",
+        badge: "Maktab Web-Sayti",
+        desc: "Maktab hayoti, dars jadvallari, o'qituvchilar va yangiliklar uchun rasmiy veb-sayt.",
+        url: "https://maktab-olive.vercel.app",
+        img: "https://images.unsplash.com/photo-1503676260728-1c00da094a0b?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Sartaroshxona & Barbershop",
+        category: "services",
+        badge: "Sartarosh",
+        desc: "Sartaroshxona xizmatlari, narxlar ro'yxati va ustalar qabuliga onlayn yozilish sayti.",
+        url: "https://sartarosh-two.vercel.app/",
+        img: "https://images.unsplash.com/photo-1503951914875-452162b0f3f1?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Onlayn Bilet Kassasi",
+        category: "services",
+        badge: "Bilet",
+        desc: "Konsert, kino, tadbir va transport chiptalarini tezkor onlayn band qilish xizmati.",
+        url: "https://bilet-iota.vercel.app/",
+        img: "https://images.unsplash.com/photo-1540575467063-178a50c2df87?auto=format&fit=crop&w=800&q=80"
+      },
+      {
+        title: "Maishiy Texnika Do'koni",
+        category: "ecommerce",
+        badge: "Texnika",
+        desc: "Zamonaviy maishiy texnika va elektronika mahsulotlari katalogi hamda buyurtma tizimi.",
+        url: "https://texnika-seven.vercel.app/",
+        img: "https://images.unsplash.com/photo-1556911220-bff31c812dba?auto=format&fit=crop&w=800&q=80"
+      }
+    ];
+
+    const projectsGrid = document.getElementById('projectsGrid');
+    let currentFilter = 'all';
+    let currentSearch = '';
+
+    function renderProjects() {
+      projectsGrid.innerHTML = '';
+      const filtered = projects.filter(p => {
+        const matchesFilter = currentFilter === 'all' || p.category === currentFilter;
+        const matchesSearch = p.title.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                              p.badge.toLowerCase().includes(currentSearch.toLowerCase()) ||
+                              p.desc.toLowerCase().includes(currentSearch.toLowerCase());
+        return matchesFilter && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        projectsGrid.innerHTML = `
+          <div class="col-span-full text-center py-16 glass rounded-2xl">
+            <p class="text-slate-400 text-lg">Hech qanday loyiha topilmadi.</p>
+          </div>
+        `;
+        return;
+      }
+
+      filtered.forEach((proj) => {
+        const fallbackSrc = createFallbackSVG(proj.title, proj.badge);
+        const card = document.createElement('div');
+        card.className = 'group glass-card rounded-2xl overflow-hidden flex flex-col';
+
+        card.innerHTML = `
+          <div class="relative h-52 overflow-hidden bg-slate-900">
+            <img src="${proj.img}" alt="${proj.title}" loading="lazy"
+              onerror="this.onerror=null; this.src='${fallbackSrc}';"
+              class="w-full h-full object-cover transition-transform duration-500 group-hover:scale-110" />
+            <div class="absolute inset-0 bg-gradient-to-t from-[#070b14] via-[#070b14]/25 to-transparent opacity-85 group-hover:opacity-65 transition-opacity"></div>
+            <span class="absolute top-3.5 left-3.5 px-3 py-1 rounded-lg bg-[#070b14]/85 backdrop-blur-md border border-white/15 text-xs font-semibold text-sky-300 shadow">
+              ${proj.badge}
             </span>
-            <span id="toast-text" class="text-sm font-medium">Bilet ro'yxatga qo'shildi</span>
-        </div>
-    </div>
-
-    <!-- JavaScript Application Logic -->
-    <script>
-        // Telegram Bot Configuration
-        const TELEGRAM_BOT_TOKEN = "8921496657:AAG-qXHdQhNWOPAuYPncijYr7h_SsiWBDVY";
-        const TELEGRAM_CHAT_ID = "-1005718463759";
-
-        // Comprehensive Flight & Umrah Tickets Data
-        const flightTickets = [
-            {
-                id: "umrah-jeddah",
-                country: "Saudiya Arabistoni (Umra)",
-                city: "Madina va Makka (Jidda)",
-                flag: "🕋",
-                region: "umrah",
-                isUmrah: true,
-                airline: "Uzbekistan Airways / Flynas",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "JED",
-                departureTime: "06:15",
-                arrivalTime: "09:35",
-                duration: "5 soat 20 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Umra Ziyorat (30 kg bagaj + 5L Zam-zam)",
-                price: 6850000,
-                image: "https://images.unsplash.com/photo-1591604129939-f1efa4d9f7fa?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "germany-frankfurt",
-                country: "Germaniya",
-                city: "Frankfurt-na-Mayne",
-                flag: "🇩🇪",
-                region: "europe",
-                isUmrah: false,
-                airline: "Uzbekistan Airways / Lufthansa",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "FRA",
-                departureTime: "08:30",
-                arrivalTime: "12:15",
-                duration: "6 soat 45 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 30 kg bagaj",
-                price: 7450000,
-                image: "https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "germany-berlin",
-                country: "Germaniya",
-                city: "Berlin (Brandenburg)",
-                flag: "🇩🇪",
-                region: "europe",
-                isUmrah: false,
-                airline: "Turkish Airlines",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "BER",
-                departureTime: "03:40",
-                arrivalTime: "11:55",
-                duration: "9 soat 15 daqiqa",
-                flightType: "1 ta qulay tranzit (Istanbul)",
-                ticketClass: "Ekonom / 30 kg bagaj",
-                price: 6950000,
-                image: "https://images.unsplash.com/photo-1560969184-10fe8719e047?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "umrah-madinah",
-                country: "Saudiya Arabistoni (Umra VIP)",
-                city: "Madina (To'g'ridan-to'g'ri)",
-                flag: "🕌",
-                region: "umrah",
-                isUmrah: true,
-                airline: "Centrum Air / Saudi Airlines",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "MED",
-                departureTime: "22:40",
-                arrivalTime: "01:55",
-                duration: "5 soat 15 daqiqa",
-                flightType: "To'g'ridan-to'g'ri ziyorat reysi",
-                ticketClass: "Umra Komfort (35 kg bagaj)",
-                price: 7200000,
-                image: "https://images.unsplash.com/photo-1565552645632-d725f8bfc19a?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "turkey-istanbul",
-                country: "Turkiya",
-                city: "Istanbul (IST)",
-                flag: "🇹🇷",
-                region: "asia",
-                isUmrah: false,
-                airline: "Uzbekistan Airways / Turkish Airlines",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "IST",
-                departureTime: "09:10",
-                arrivalTime: "12:25",
-                duration: "5 soat 15 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 30 kg bagaj",
-                price: 4350000,
-                image: "https://images.unsplash.com/photo-1524231757912-21f4fe3a7200?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "uae-dubai",
-                country: "BAA (Birlashgan Arab Amirliklari)",
-                city: "Dubay (DXB)",
-                flag: "🇦🇪",
-                region: "asia",
-                isUmrah: false,
-                airline: "FlyDubai / Air Samarkand",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "DXB",
-                departureTime: "04:50",
-                arrivalTime: "07:20",
-                duration: "3 soat 30 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 20 kg bagaj",
-                price: 3890000,
-                image: "https://images.unsplash.com/photo-1512453979798-5ea266f8880c?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "russia-moscow",
-                country: "Rossiya",
-                city: "Moskva (Vnukovo / Domodedovo)",
-                flag: "🇷🇺",
-                region: "cis",
-                isUmrah: false,
-                airline: "Uzbekistan Airways / Aeroflot",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "VKO",
-                departureTime: "11:20",
-                arrivalTime: "13:35",
-                duration: "4 soat 15 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 23 kg bagaj",
-                price: 2950000,
-                image: "https://images.unsplash.com/photo-1513326738677-b964603b136d?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "korea-seoul",
-                country: "Janubiy Koreya",
-                city: "Seul (Incheon)",
-                flag: "🇰🇷",
-                region: "asia",
-                isUmrah: false,
-                airline: "Asiana Airlines / Korean Air",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "ICN",
-                departureTime: "21:30",
-                arrivalTime: "08:00 (+1)",
-                duration: "6 soat 30 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 23 kg bagaj",
-                price: 6400000,
-                image: "https://images.unsplash.com/photo-1538485399081-7191377e8241?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "usa-newyork",
-                country: "AQSh (Amerika)",
-                city: "Nyu-York (JFK)",
-                flag: "🇺🇸",
-                region: "usa",
-                isUmrah: false,
-                airline: "Uzbekistan Airways",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "JFK",
-                departureTime: "06:45",
-                arrivalTime: "11:15",
-                duration: "13 soat 30 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 2x23 kg bagaj",
-                price: 11900000,
-                image: "https://images.unsplash.com/photo-1496442226666-8d4d0e62e6e9?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "russia-spb",
-                country: "Rossiya",
-                city: "Sankt-Peterburg (Pulkovo)",
-                flag: "🇷🇺",
-                region: "cis",
-                isUmrah: false,
-                airline: "Uzbekistan Airways / Rossiya",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "LED",
-                departureTime: "15:10",
-                arrivalTime: "18:05",
-                duration: "4 soat 55 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 23 kg bagaj",
-                price: 3250000,
-                image: "https://images.unsplash.com/photo-1556610961-2fecc5927173?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "france-paris",
-                country: "Fransiya (Yevropa)",
-                city: "Parij (Charles de Gaulle)",
-                flag: "🇫🇷",
-                region: "europe",
-                isUmrah: false,
-                airline: "Uzbekistan Airways",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "CDG",
-                departureTime: "14:25",
-                arrivalTime: "18:45",
-                duration: "7 soat 20 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 30 kg bagaj",
-                price: 7800000,
-                image: "https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=800&q=80"
-            },
-            {
-                id: "kazakhstan-almaty",
-                country: "Qozog'iston",
-                city: "Olmaota (ALA)",
-                flag: "🇰🇿",
-                region: "cis",
-                isUmrah: false,
-                airline: "Air Astana / Uzbekistan Airways",
-                departureCity: "Toshkent (TAS)",
-                arrivalCode: "ALA",
-                departureTime: "18:00",
-                arrivalTime: "20:30",
-                duration: "1 soat 30 daqiqa",
-                flightType: "To'g'ridan-to'g'ri reys",
-                ticketClass: "Ekonom / 20 kg bagaj",
-                price: 1450000,
-                image: "https://images.unsplash.com/photo-1565008576549-57569a49371d?auto=format&fit=crop&w=800&q=80"
-            }
-        ];
-
-        // Selected Tickets State: Array of { id, passengers }
-        let selectedTickets = [];
-        let activeRegion = "all";
-        let searchQuery = "";
-
-        // Format currency in UZS
-        function formatUZS(num) {
-            return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, " ") + " so'm";
-        }
-
-        // Show Toast Notification
-        let toastTimeout;
-        function showToast(message) {
-            const toast = document.getElementById("toast");
-            const toastText = document.getElementById("toast-text");
-            toastText.textContent = message;
-            toast.classList.remove("translate-y-24", "opacity-0");
-            clearTimeout(toastTimeout);
-            toastTimeout = setTimeout(() => {
-                toast.classList.add("translate-y-24", "opacity-0");
-            }, 2400);
-        }
-
-        // Helper to activate region tab programmatically
-        function filterByCategory(region) {
-            const targetBtn = document.querySelector(`.region-btn[data-region="${region}"]`);
-            if (targetBtn) {
-                targetBtn.click();
-                document.getElementById("tickets").scrollIntoView({ behavior: "smooth" });
-            }
-        }
-
-        // Render Flight Ticket Cards
-        function renderTickets() {
-            const grid = document.getElementById("tickets-grid");
-            const emptyState = document.getElementById("no-tickets-found");
-            grid.innerHTML = "";
-
-            const filtered = flightTickets.filter(ticket => {
-                const matchRegion = activeRegion === "all" || ticket.region === activeRegion;
-                const q = searchQuery.toLowerCase().trim();
-                const matchSearch = !q ||
-                    ticket.country.toLowerCase().includes(q) ||
-                    ticket.city.toLowerCase().includes(q) ||
-                    ticket.airline.toLowerCase().includes(q) ||
-                    ticket.arrivalCode.toLowerCase().includes(q);
-                return matchRegion && matchSearch;
-            });
-
-            if (filtered.length === 0) {
-                emptyState.classList.remove("hidden");
-                return;
-            }
-            emptyState.classList.add("hidden");
-
-            filtered.forEach(ticket => {
-                const found = selectedTickets.find(item => item.id === ticket.id);
-                const count = found ? found.passengers : 0;
-
-                const card = document.createElement("div");
-                card.className = `ticket-card bg-white rounded-3xl border border-slate-200/90 overflow-hidden flex flex-col justify-between shadow-sm ${ticket.isUmrah ? "umrah-card ring-1 ring-amber-400/40" : ""}`;
-
-                card.innerHTML = `
-                    <div>
-                        <!-- Destination Photo Header -->
-                        <div class="relative h-52 bg-sky-950 overflow-hidden">
-                            <img src="${ticket.image}"
-                                 alt="${ticket.country} - ${ticket.city}"
-                                 onerror="this.src='https://placehold.co/700x450/0a1936/38bdf8?text=${encodeURIComponent(ticket.city)}'"
-                                 class="dest-img w-full h-full object-cover">
-                            <div class="absolute inset-0 bg-gradient-to-t from-sky-950 via-sky-950/30 to-transparent"></div>
-
-                            <div class="absolute top-3.5 left-3.5 flex items-center gap-2">
-                                <span class="px-3 py-1 rounded-xl text-xs font-extrabold shadow-md ${ticket.isUmrah ? "bg-amber-400 text-sky-950" : "bg-sky-600 text-white"}">
-                                    ${ticket.flag} ${ticket.country}
-                                </span>
-                            </div>
-
-                            <div class="absolute bottom-3.5 left-4 right-4 text-white">
-                                <h3 class="font-display text-xl font-bold leading-tight">${ticket.city}</h3>
-                                <p class="text-xs text-slate-300 mt-0.5"><i class="fa-solid fa-plane mr-1 text-sky-400"></i> ${ticket.airline}</p>
-                            </div>
-                        </div>
-
-                        <!-- Flight Schedule Details (Uchish soati & Nechi soatda yetib borish) -->
-                        <div class="p-5 space-y-4">
-                            <div class="bg-slate-50 rounded-2xl p-3.5 border border-slate-200/80">
-                                <div class="flex items-center justify-between text-center">
-                                    <div class="text-left">
-                                        <span class="text-[11px] text-slate-400 block">Uchish soati</span>
-                                        <span class="font-display text-lg font-extrabold text-slate-900">${ticket.departureTime}</span>
-                                        <span class="text-[11px] font-semibold text-slate-500 block">Toshkent (TAS)</span>
-                                    </div>
-
-                                    <div class="flex-1 px-2 flex flex-col items-center">
-                                        <span class="text-[11px] font-bold text-sky-700 bg-sky-100 px-2.5 py-0.5 rounded-full mb-1">
-                                            <i class="fa-regular fa-clock mr-1"></i>${ticket.duration}
-                                        </span>
-                                        <div class="w-full flex items-center gap-1 text-sky-600">
-                                            <span class="w-1.5 h-1.5 rounded-full bg-sky-600"></span>
-                                            <div class="flex-1 border-t-2 border-dashed border-sky-300"></div>
-                                            <i class="fa-solid fa-plane text-xs"></i>
-                                            <div class="flex-1 border-t-2 border-dashed border-sky-300"></div>
-                                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
-                                        </div>
-                                        <span class="text-[10px] text-slate-400 mt-1">${ticket.flightType}</span>
-                                    </div>
-
-                                    <div class="text-right">
-                                        <span class="text-[11px] text-slate-400 block">Qo'nish soati</span>
-                                        <span class="font-display text-lg font-extrabold text-slate-900">${ticket.arrivalTime}</span>
-                                        <span class="text-[11px] font-semibold text-slate-500 block">${ticket.arrivalCode}</span>
-                                    </div>
-                                </div>
-                            </div>
-
-                            <div class="flex items-center justify-between text-xs text-slate-600">
-                                <span><i class="fa-solid fa-suitcase-rolling text-sky-600 mr-1.5"></i>${ticket.ticketClass}</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <!-- Price & Select Action Footer -->
-                    <div class="px-5 pb-5 pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
-                        <div>
-                            <span class="text-[11px] text-slate-400 block">1 kishi uchun bilet narxi:</span>
-                            <span class="text-base sm:text-lg font-extrabold ${ticket.isUmrah ? "text-amber-600" : "text-sky-600"}">${formatUZS(ticket.price)}</span>
-                        </div>
-
-                        ${count === 0 ? `
-                            <button type="button" onclick="addTicket('${ticket.id}')"
-                                    class="px-4 py-2.5 rounded-xl ${ticket.isUmrah ? "bg-amber-500 hover:bg-amber-400 text-sky-950" : "bg-sky-950 hover:bg-sky-600 text-white"} text-xs sm:text-sm font-bold transition-colors flex items-center gap-2 cursor-pointer shadow-sm">
-                                <i class="fa-solid fa-ticket"></i>
-                                <span>Bilet Tanlash</span>
-                            </button>
-                        ` : `
-                            <div class="flex items-center gap-2 bg-sky-50 border border-sky-200 rounded-xl p-1">
-                                <button type="button" onclick="updatePassengers('${ticket.id}', -1)"
-                                        class="w-7 h-7 rounded-lg bg-white text-slate-800 hover:bg-red-500 hover:text-white font-bold text-xs shadow-xs transition-colors cursor-pointer">
-                                    <i class="fa-solid fa-minus"></i>
-                                </button>
-                                <span class="text-xs font-extrabold text-sky-800 px-1.5">${count} kishi</span>
-                                <button type="button" onclick="updatePassengers('${ticket.id}', 1)"
-                                        class="w-7 h-7 rounded-lg bg-sky-600 text-white hover:bg-sky-700 font-bold text-xs shadow-xs transition-colors cursor-pointer">
-                                    <i class="fa-solid fa-plus"></i>
-                                </button>
-                            </div>
-                        `}
-                    </div>
-                `;
-                grid.appendChild(card);
-            });
-        }
-
-        // Populate Quick Ticket Select in Booking Section
-        function populateQuickSelect() {
-            const select = document.getElementById("quick-ticket-select");
-            flightTickets.forEach(t => {
-                const option = document.createElement("option");
-                option.value = t.id;
-                option.textContent = `${t.flag} ${t.country} (${t.city}) | Uchish: ${t.departureTime} (${t.duration}) — ${formatUZS(t.price)}`;
-                select.appendChild(option);
-            });
-        }
-
-        // Ticket Selection Actions
-        function addTicket(ticketId) {
-            const ticket = flightTickets.find(t => t.id === ticketId);
-            if (!ticket) return;
-
-            const existing = selectedTickets.find(item => item.id === ticketId);
-            if (existing) {
-                existing.passengers += 1;
-            } else {
-                selectedTickets.push({ id: ticketId, passengers: 1 });
-            }
-
-            showToast(`${ticket.flag} ${ticket.city} bileti tanlandi!`);
-            syncAllUI();
-        }
-
-        function updatePassengers(ticketId, delta) {
-            const idx = selectedTickets.findIndex(item => item.id === ticketId);
-            if (idx === -1) return;
-
-            selectedTickets[idx].passengers += delta;
-            if (selectedTickets[idx].passengers <= 0) {
-                selectedTickets.splice(idx, 1);
-            }
-            syncAllUI();
-        }
-
-        function removeTicket(ticketId) {
-            selectedTickets = selectedTickets.filter(item => item.id !== ticketId);
-            syncAllUI();
-        }
-
-        // Synchronize Cards, Booking Summary & Drawer
-        function syncAllUI() {
-            renderTickets();
-            updateBookingSummary();
-            updateTicketsDrawer();
-        }
-
-        // Update Booking Form Left Summary ("Qanday narsani harid qilgani")
-        function updateBookingSummary() {
-            const container = document.getElementById("selected-tickets-container");
-            const emptyMsg = document.getElementById("empty-tickets-msg");
-            const navBadge = document.getElementById("nav-ticket-count");
-            const countEl = document.getElementById("summary-ticket-count");
-            const totalEl = document.getElementById("summary-total-price");
-            const clearBtn = document.getElementById("clear-tickets-btn");
-            const errorBanner = document.getElementById("error-tickets");
-
-            const totalTickets = selectedTickets.reduce((sum, item) => sum + item.passengers, 0);
-            navBadge.textContent = totalTickets;
-            countEl.textContent = `${totalTickets} ta bilet`;
-
-            if (selectedTickets.length === 0) {
-                container.innerHTML = "";
-                container.appendChild(emptyMsg);
-                emptyMsg.classList.remove("hidden");
-                clearBtn.classList.add("hidden");
-                totalEl.textContent = "0 so'm";
-                return;
-            }
-
-            errorBanner.classList.add("hidden");
-            clearBtn.classList.remove("hidden");
-            container.innerHTML = "";
-
-            let grandTotal = 0;
-
-            selectedTickets.forEach(item => {
-                const ticket = flightTickets.find(t => t.id === item.id);
-                if (!ticket) return;
-
-                const subtotal = ticket.price * item.passengers;
-                grandTotal += subtotal;
-
-                const row = document.createElement("div");
-                row.className = "p-3.5 rounded-2xl bg-sky-950/90 border border-white/15 flex items-center justify-between gap-3";
-                row.innerHTML = `
-                    <div class="min-w-0">
-                        <div class="flex items-center gap-1.5">
-                            <span class="text-sm">${ticket.flag}</span>
-                            <h4 class="text-xs sm:text-sm font-bold text-white truncate">${ticket.country} — ${ticket.city}</h4>
-                        </div>
-                        <p class="text-[11px] text-sky-300 mt-0.5">
-                            Uchish: <strong>${ticket.departureTime}</strong> • Yetib borish: <strong>${ticket.duration}</strong>
-                        </p>
-                        <p class="text-xs text-amber-400 font-bold mt-1">${item.passengers} kishi × ${formatUZS(ticket.price)}</p>
-                    </div>
-
-                    <div class="flex items-center gap-1.5 shrink-0">
-                        <button type="button" onclick="updatePassengers('${ticket.id}', -1)"
-                                class="w-7 h-7 rounded-lg bg-sky-800 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">-</button>
-                        <span class="text-xs font-bold text-white px-1">${item.passengers}</span>
-                        <button type="button" onclick="updatePassengers('${ticket.id}', 1)"
-                                class="w-7 h-7 rounded-lg bg-sky-800 hover:bg-sky-700 text-white text-xs font-bold cursor-pointer">+</button>
-                        <button type="button" onclick="removeTicket('${ticket.id}')" aria-label="O'chirish"
-                                class="w-7 h-7 rounded-lg bg-red-500/20 hover:bg-red-500/35 text-red-400 text-xs ml-1 cursor-pointer">
-                            <i class="fa-solid fa-trash"></i>
-                        </button>
-                    </div>
-                `;
-                container.appendChild(row);
-            });
-
-            totalEl.textContent = formatUZS(grandTotal);
-        }
-
-        // Update Slide-Over Drawer
-        function updateTicketsDrawer() {
-            const list = document.getElementById("drawer-tickets-list");
-            const totalEl = document.getElementById("drawer-total-price");
-
-            if (selectedTickets.length === 0) {
-                list.innerHTML = `
-                    <div class="text-center py-16 text-slate-400">
-                        <i class="fa-solid fa-ticket text-4xl mb-3 text-slate-300"></i>
-                        <p class="text-sm font-medium">Hali bilet tanlanmagan</p>
-                    </div>
-                `;
-                totalEl.textContent = "0 so'm";
-                return;
-            }
-
-            list.innerHTML = "";
-            let total = 0;
-
-            selectedTickets.forEach(item => {
-                const ticket = flightTickets.find(t => t.id === item.id);
-                if (!ticket) return;
-                total += ticket.price * item.passengers;
-
-                const div = document.createElement("div");
-                div.className = "flex items-center justify-between gap-3 p-3.5 rounded-2xl bg-slate-50 border border-slate-200";
-                div.innerHTML = `
-                    <div class="min-w-0">
-                        <h4 class="text-xs sm:text-sm font-bold text-slate-900 truncate">${ticket.flag} ${ticket.country} (${ticket.city})</h4>
-                        <p class="text-[11px] text-slate-500">Uchish: ${ticket.departureTime} • ${ticket.duration}</p>
-                        <p class="text-xs text-sky-600 font-bold mt-0.5">${item.passengers} kishi × ${formatUZS(ticket.price)}</p>
-                    </div>
-                    <button type="button" onclick="removeTicket('${ticket.id}')" class="text-red-500 hover:text-red-700 p-2 cursor-pointer">
-                        <i class="fa-solid fa-trash-can"></i>
-                    </button>
-                `;
-                list.appendChild(div);
-            });
-
-            totalEl.textContent = formatUZS(total);
-        }
-
-        // Drawer Open & Close
-        function openDrawer() {
-            const overlay = document.getElementById("drawer-overlay");
-            const drawer = document.getElementById("tickets-drawer");
-            overlay.classList.remove("hidden");
-            requestAnimationFrame(() => {
-                drawer.classList.remove("translate-x-full");
-            });
-        }
-
-        function closeDrawer() {
-            const overlay = document.getElementById("drawer-overlay");
-            const drawer = document.getElementById("tickets-drawer");
-            drawer.classList.add("translate-x-full");
-            setTimeout(() => {
-                overlay.classList.add("hidden");
-            }, 300);
-        }
-
-        // Form Input Validation & Phone Formatting
-        function setupValidation() {
-            const firstNameEl = document.getElementById("firstName");
-            const lastNameEl = document.getElementById("lastName");
-            const phoneEl = document.getElementById("phone");
-
-            // Letters-only sanitizer for First Name and Last Name
-            const lettersOnly = (e) => {
-                e.target.value = e.target.value.replace(/[^a-zA-Zа-яА-ЯёЁўқғҳЎҚҒҲʼ'`\s-]/g, "");
-            };
-
-            firstNameEl.addEventListener("input", (e) => {
-                lettersOnly(e);
-                if (e.target.value.trim().length >= 2) {
-                    document.getElementById("error-firstName").classList.add("hidden");
-                }
-            });
-
-            lastNameEl.addEventListener("input", (e) => {
-                lettersOnly(e);
-                if (e.target.value.trim().length >= 2) {
-                    document.getElementById("error-lastName").classList.add("hidden");
-                }
-            });
-
-            // +998 Phone formatting: XX XXX XX XX
-            phoneEl.addEventListener("input", (e) => {
-                const digits = e.target.value.replace(/\D/g, "").slice(0, 9);
-                let formatted = "";
-                if (digits.length > 0) formatted += digits.substring(0, 2);
-                if (digits.length > 2) formatted += " " + digits.substring(2, 5);
-                if (digits.length > 5) formatted += " " + digits.substring(5, 7);
-                if (digits.length > 7) formatted += " " + digits.substring(7, 9);
-                e.target.value = formatted;
-
-                if (digits.length === 9) {
-                    document.getElementById("error-phone").classList.add("hidden");
-                }
-            });
-
-            document.getElementById("city").addEventListener("change", (e) => {
-                if (e.target.value) {
-                    document.getElementById("error-city").classList.add("hidden");
-                }
-            });
-        }
-
-        // Modal Controls
-        function openReceiptModal(receiptHtml) {
-            const modal = document.getElementById("receipt-modal");
-            const box = document.getElementById("receipt-modal-box");
-            document.getElementById("receipt-content").innerHTML = receiptHtml;
-
-            modal.classList.remove("hidden");
-            modal.classList.add("flex");
-            requestAnimationFrame(() => {
-                box.classList.remove("scale-95", "opacity-0");
-                box.classList.add("scale-100", "opacity-100");
-            });
-        }
-
-        function closeReceiptModal() {
-            const modal = document.getElementById("receipt-modal");
-            const box = document.getElementById("receipt-modal-box");
-            box.classList.remove("scale-100", "opacity-100");
-            box.classList.add("scale-95", "opacity-0");
-            setTimeout(() => {
-                modal.classList.add("hidden");
-                modal.classList.remove("flex");
-            }, 200);
-        }
-
-        // Send Flight Booking to Telegram Bot
-        async function sendBookingTelegram(data) {
-            const ticketsText = data.items
-                .map((t, idx) => `${idx + 1}. ${t.flag} ${t.country} (${t.city}) | Uchish: ${t.departureTime}, Davomiyligi: ${t.duration} — ${t.passengers} kishi (${formatUZS(t.price * t.passengers)})`)
-                .join("\n");
-
-            const message =
-`✈️ <b>YANGI AVIA BILET / UMRA BUYURTMASI!</b>
-
-👤 <b>Ism:</b> ${data.firstName}
-👥 <b>Familya:</b> ${data.lastName}
-📞 <b>Telefon:</b> +998 ${data.phone}
-📍 <b>Manzil (Shahar):</b> ${data.city}${data.flightDate ? `\n📅 <b>Uchish sanasi:</b> ${data.flightDate}` : ""}${data.passengerNote ? `\n📝 <b>Izoh:</b> ${data.passengerNote}` : ""}
-
-🎫 <b>Harid qilingan biletlar:</b>
-${ticketsText}
-
-💰 <b>Umumiy summa:</b> ${formatUZS(data.totalPrice)}`;
-
-            const response = await fetch(`https://api.telegram.org/bot${TELEGRAM_BOT_TOKEN}/sendMessage`, {
-                method: "POST",
-                headers: { "Content-Type": "application/json" },
-                body: JSON.stringify({
-                    chat_id: TELEGRAM_CHAT_ID,
-                    text: message,
-                    parse_mode: "HTML"
-                })
-            });
-
-            if (!response.ok) {
-                throw new Error("Telegram API xatoligi");
-            }
-            return response.json();
-        }
-
-        // Initialize Page
-        document.addEventListener("DOMContentLoaded", () => {
-            renderTickets();
-            populateQuickSelect();
-            setupValidation();
-
-            // Region Filter Buttons
-            document.querySelectorAll(".region-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    document.querySelectorAll(".region-btn").forEach(b => {
-                        b.classList.remove("active", "bg-sky-600", "text-white", "shadow-md");
-                        if (b.dataset.region === "umrah") {
-                            b.classList.add("bg-white", "text-amber-700");
-                        } else {
-                            b.classList.add("bg-white", "text-slate-700");
-                        }
-                    });
-                    btn.classList.add("active", "bg-sky-600", "text-white", "shadow-md");
-                    btn.classList.remove("bg-white", "text-slate-700", "text-amber-700");
-                    activeRegion = btn.dataset.region;
-                    renderTickets();
-                });
-            });
-
-            // Search Inputs (Desktop & Mobile)
-            const desktopSearch = document.getElementById("desktop-search");
-            const mobileSearch = document.getElementById("mobile-search");
-            const handleSearch = (val) => {
-                searchQuery = val;
-                desktopSearch.value = val;
-                mobileSearch.value = val;
-                renderTickets();
-            };
-            desktopSearch.addEventListener("input", (e) => handleSearch(e.target.value));
-            mobileSearch.addEventListener("input", (e) => handleSearch(e.target.value));
-
-            // Reset Search Button
-            document.getElementById("reset-search-btn").addEventListener("click", () => {
-                handleSearch("");
-                document.querySelector('.region-btn[data-region="all"]').click();
-            });
-
-            // Quick Add Ticket in Booking Section
-            document.getElementById("quick-add-btn").addEventListener("click", () => {
-                const select = document.getElementById("quick-ticket-select");
-                if (!select.value) return;
-                addTicket(select.value);
-                select.value = "";
-            });
-
-            // Clear Selected Tickets
-            document.getElementById("clear-tickets-btn").addEventListener("click", () => {
-                selectedTickets = [];
-                syncAllUI();
-                showToast("Tanlangan biletlar tozalandi");
-            });
-
-            // Drawer Events
-            document.getElementById("open-drawer-btn").addEventListener("click", openDrawer);
-            document.getElementById("close-drawer-btn").addEventListener("click", closeDrawer);
-            document.getElementById("drawer-go-booking").addEventListener("click", closeDrawer);
-            document.getElementById("drawer-overlay").addEventListener("click", (e) => {
-                if (e.target.id === "drawer-overlay") closeDrawer();
-            });
-
-            // Mobile Menu Toggle
-            document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-                document.getElementById("mobile-menu").classList.toggle("hidden");
-            });
-
-            // Close Receipt Modal
-            document.getElementById("close-modal-btn").addEventListener("click", closeReceiptModal);
-            document.getElementById("receipt-modal").addEventListener("click", (e) => {
-                if (e.target.id === "receipt-modal") closeReceiptModal();
-            });
-
-            // Booking Form Submit
-            document.getElementById("flight-booking-form").addEventListener("submit", async (e) => {
-                e.preventDefault();
-
-                const firstName = document.getElementById("firstName").value.trim();
-                const lastName = document.getElementById("lastName").value.trim();
-                const phoneFormatted = document.getElementById("phone").value.trim();
-                const phoneDigits = phoneFormatted.replace(/\D/g, "");
-                const city = document.getElementById("city").value;
-                const flightDate = document.getElementById("flightDate").value;
-                const passengerNote = document.getElementById("passengerNote").value.trim();
-
-                let valid = true;
-
-                if (firstName.length < 2) {
-                    document.getElementById("error-firstName").classList.remove("hidden");
-                    valid = false;
-                } else {
-                    document.getElementById("error-firstName").classList.add("hidden");
-                }
-
-                if (lastName.length < 2) {
-                    document.getElementById("error-lastName").classList.remove("hidden");
-                    valid = false;
-                } else {
-                    document.getElementById("error-lastName").classList.add("hidden");
-                }
-
-                if (phoneDigits.length !== 9) {
-                    document.getElementById("error-phone").classList.remove("hidden");
-                    valid = false;
-                } else {
-                    document.getElementById("error-phone").classList.add("hidden");
-                }
-
-                if (!city) {
-                    document.getElementById("error-city").classList.remove("hidden");
-                    valid = false;
-                } else {
-                    document.getElementById("error-city").classList.add("hidden");
-                }
-
-                if (selectedTickets.length === 0) {
-                    document.getElementById("error-tickets").classList.remove("hidden");
-                    valid = false;
-                } else {
-                    document.getElementById("error-tickets").classList.add("hidden");
-                }
-
-                if (!valid) return;
-
-                const detailedTickets = selectedTickets.map(item => {
-                    const t = flightTickets.find(ticket => ticket.id === item.id);
-                    return { ...t, passengers: item.passengers };
-                });
-                const totalPrice = detailedTickets.reduce((sum, t) => sum + (t.price * t.passengers), 0);
-
-                const submitBtn = document.getElementById("submit-booking-btn");
-                const originalHtml = submitBtn.innerHTML;
-                submitBtn.disabled = true;
-                submitBtn.innerHTML = '<i class="fa-solid fa-spinner fa-spin"></i> <span>Rasmiylashtirilmoqda...</span>';
-
-                const receiptHtml = `
-                    <p><strong>Yo'lovchi:</strong> ${firstName} ${lastName}</p>
-                    <p><strong>Telefon raqam:</strong> +998 ${phoneFormatted}</p>
-                    <p><strong>Manzil (Shahar):</strong> ${city}</p>
-                    ${flightDate ? `<p><strong>Uchish sanasi:</strong> ${flightDate}</p>` : ""}
-                    <div class="pt-2 border-t border-slate-200">
-                        <p class="font-bold text-slate-900 mb-1">Harid qilingan biletlar:</p>
-                        <ul class="list-disc pl-4 space-y-1">
-                            ${detailedTickets.map(t => `<li>${t.flag} ${t.country} (${t.city}) — Uchish: <strong>${t.departureTime}</strong>, Yetib borish: <strong>${t.duration}</strong> (${t.passengers} kishi — ${formatUZS(t.price * t.passengers)})</li>`).join("")}
-                        </ul>
-                    </div>
-                    <p class="pt-2 border-t border-slate-200 text-sky-600 font-extrabold text-base">Jami summa: ${formatUZS(totalPrice)}</p>
-                `;
-
-                try {
-                    await sendBookingTelegram({
-                        firstName,
-                        lastName,
-                        phone: phoneFormatted,
-                        city,
-                        flightDate,
-                        passengerNote,
-                        items: detailedTickets,
-                        totalPrice
-                    });
-                } catch (err) {
-                    console.warn("Telegram xabarnoma xatosi:", err);
-                } finally {
-                    submitBtn.disabled = false;
-                    submitBtn.innerHTML = originalHtml;
-
-                    openReceiptModal(receiptHtml);
-                    document.getElementById("flight-booking-form").reset();
-                    selectedTickets = [];
-                    syncAllUI();
-                }
-            });
-
-            // Scroll Reveal Observer
-            const observer = new IntersectionObserver((entries) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add("active");
-                    }
-                });
-            }, { threshold: 0.1 });
-
-            document.querySelectorAll(".reveal").forEach(el => observer.observe(el));
+            <a href="${proj.url}" target="_blank" rel="noopener noreferrer"
+              class="absolute inset-0 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300 bg-black/30">
+              <span class="px-4 py-2.5 rounded-xl bg-sky-500 hover:bg-sky-400 text-white text-sm font-semibold shadow-xl flex items-center gap-1.5 transform translate-y-2 group-hover:translate-y-0 transition-all">
+                Saytni ko'rish
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </span>
+            </a>
+          </div>
+
+          <div class="p-6 flex-1 flex flex-col justify-between">
+            <div>
+              <a href="${proj.url}" target="_blank" rel="noopener noreferrer" class="text-lg font-bold text-white hover:text-sky-400 transition-colors block">
+                ${proj.title}
+              </a>
+              <p class="text-sm text-slate-400 mt-2 line-clamp-2 leading-relaxed">${proj.desc}</p>
+            </div>
+
+            <div class="mt-5 pt-4 border-t border-white/10 flex items-center justify-between gap-2">
+              <a href="${proj.url}" target="_blank" rel="noopener noreferrer"
+                class="px-3.5 py-2 rounded-xl glass hover:bg-white/10 text-xs font-semibold text-slate-200 hover:text-sky-300 transition-all flex items-center gap-1.5">
+                <span>Demo</span>
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+
+              <button type="button" onclick="openOrderModal('${proj.title.replace(/'/g, "\\'")} (${proj.badge})')"
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-sky-500/90 to-indigo-600/90 hover:from-sky-400 hover:to-indigo-500 text-xs font-semibold text-white shadow-md shadow-sky-500/20 transition-all active:scale-95">
+                Buyurtma berish
+              </button>
+            </div>
+          </div>
+        `;
+        projectsGrid.appendChild(card);
+      });
+    }
+
+    renderProjects();
+
+    // Filter Buttons Event Listeners
+    document.querySelectorAll('.filter-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.filter-btn').forEach(b => {
+          b.classList.remove('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+          b.classList.add('glass', 'text-slate-300');
         });
-    </script>
+        btn.classList.remove('glass', 'text-slate-300');
+        btn.classList.add('bg-sky-500', 'text-white', 'shadow-lg', 'shadow-sky-500/25');
+        currentFilter = btn.dataset.filter;
+        renderProjects();
+      });
+    });
+
+    // Search Input Listener
+    document.getElementById('projectSearch').addEventListener('input', (e) => {
+      currentSearch = e.target.value;
+      renderProjects();
+    });
+
+    // Intersection Observer for Reveal Animations
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('active');
+        }
+      });
+    }, { threshold: 0.08 });
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+    // Comprehensive Country Codes for Dynamic Flag Detection
+    const countryCodes = [
+      { code: '+998', flag: '🇺🇿', name: "O'zbekiston" },
+      { code: '+992', flag: '🇹🇯', name: 'Tojikiston' },
+      { code: '+996', flag: '🇰🇬', name: "Qirg'iziston" },
+      { code: '+993', flag: '🇹🇲', name: 'Turkmaniston' },
+      { code: '+994', flag: '🇦🇿', name: 'Ozarbayjon' },
+      { code: '+971', flag: '🇦🇪', name: 'BAA' },
+      { code: '+966', flag: '🇸🇦', name: 'Saudiya Arabistoni' },
+      { code: '+77',  flag: '🇰🇿', name: "Qozog'iston" },
+      { code: '+76',  flag: '🇰🇿', name: "Qozog'iston" },
+      { code: '+90',  flag: '🇹🇷', name: 'Turkiya' },
+      { code: '+82',  flag: '🇰🇷', name: 'Janubiy Koreya' },
+      { code: '+81',  flag: '🇯🇵', name: 'Yaponiya' },
+      { code: '+86',  flag: '🇨🇳', name: 'Xitoy' },
+      { code: '+49',  flag: '🇩🇪', name: 'Germaniya' },
+      { code: '+44',  flag: '🇬🇧', name: 'Buyuk Britaniya' },
+      { code: '+33',  flag: '🇫🇷', name: 'Fransiya' },
+      { code: '+39',  flag: '🇮🇹', name: 'Italiya' },
+      { code: '+48',  flag: '🇵🇱', name: 'Polsha' },
+      { code: '+380', flag: '🇺🇦', name: 'Ukraina' },
+      { code: '+375', flag: '🇧🇾', name: 'Belarus' },
+      { code: '+7',   flag: '🇷🇺', name: 'Rossiya' },
+      { code: '+1',   flag: '🇺🇸', name: 'AQSH / Kanada' }
+    ];
+
+    // Build Reusable Order Form Component (Used in both Main Section & Modal)
+    function createOrderFormHTML(prefix) {
+      const projectOptions = projects.map(p =>
+        `<option value="${p.title} (${p.badge})">${p.title} — ${p.badge}</option>`
+      ).join('');
+
+      return `
+        <form id="${prefix}Form" class="space-y-5" novalidate>
+          <!-- Service / Project Selection -->
+          <div>
+            <label for="${prefix}Service" class="block text-sm font-medium text-slate-300 mb-2">Buyurtma turi / Loyiha</label>
+            <select id="${prefix}Service" class="w-full px-4 py-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all">
+              <option value="Umumiy Web-sayt buyurtmasi">Umumiy Web-sayt buyurtmasi</option>
+              ${projectOptions}
+            </select>
+          </div>
+
+          <!-- First Name & Last Name (Letters Only) -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div>
+              <label for="${prefix}FirstName" class="block text-sm font-medium text-slate-300 mb-2">
+                Ismingiz <span class="text-sky-400 text-xs">(faqat harflar)</span>
+              </label>
+              <input type="text" id="${prefix}FirstName" placeholder="Masalan: Saidabdulloh" required autocomplete="given-name"
+                class="w-full px-4 py-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all" />
+            </div>
+            <div>
+              <label for="${prefix}LastName" class="block text-sm font-medium text-slate-300 mb-2">
+                Familiyangiz <span class="text-sky-400 text-xs">(faqat harflar)</span>
+              </label>
+              <input type="text" id="${prefix}LastName" placeholder="Masalan: Karimov" required autocomplete="family-name"
+                class="w-full px-4 py-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all" />
+            </div>
+          </div>
+
+          <!-- Phone Number with Dynamic Country Flag -->
+          <div>
+            <label for="${prefix}Phone" class="block text-sm font-medium text-slate-300 mb-2">
+              Telefon raqamingiz <span class="text-sky-400 text-xs">(faqat raqamlar, +998, +7 va b.)</span>
+            </label>
+            <div class="relative flex items-center">
+              <div class="absolute left-3 flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-white/5 border border-white/10 select-none pointer-events-none">
+                <span id="${prefix}Flag" class="text-lg leading-none">🇺🇿</span>
+                <span id="${prefix}Country" class="text-xs text-slate-300 font-medium hidden sm:inline">O'zbekiston</span>
+              </div>
+              <input type="tel" id="${prefix}Phone" value="+998" placeholder="+998901234567" required autocomplete="tel"
+                class="w-full pl-24 sm:pl-36 pr-4 py-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all font-mono text-base" />
+            </div>
+          </div>
+
+          <!-- City / Region & One-Click Location -->
+          <div>
+            <label for="${prefix}City" class="block text-sm font-medium text-slate-300 mb-2">Shahar / Hudud yoki Lokatsiya</label>
+            <div class="flex flex-col sm:flex-row gap-3">
+              <select id="${prefix}City" class="flex-1 px-4 py-3.5 rounded-xl bg-[#070b14]/90 border border-white/10 text-white focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all">
+                <option value="Toshkent shahri">Toshkent shahri</option>
+                <option value="Toshkent viloyati">Toshkent viloyati</option>
+                <option value="Andijon">Andijon</option>
+                <option value="Farg'ona">Farg'ona</option>
+                <option value="Namangan">Namangan</option>
+                <option value="Samarqand">Samarqand</option>
+                <option value="Buxoro">Buxoro</option>
+                <option value="Navoiy">Navoiy</option>
+                <option value="Qashqadaryo">Qashqadaryo</option>
+                <option value="Surxondaryo">Surxondaryo</option>
+                <option value="Jizzax">Jizzax</option>
+                <option value="Sirdaryo">Sirdaryo</option>
+                <option value="Xorazm">Xorazm</option>
+                <option value="Qoraqalpog'iston">Qoraqalpog'iston</option>
+              </select>
+
+              <button type="button" id="${prefix}LocBtn" class="px-5 py-3.5 rounded-xl glass hover:bg-sky-500/20 border border-sky-500/35 text-sky-300 font-semibold text-sm flex items-center justify-center gap-2 transition-all active:scale-95 whitespace-nowrap">
+                <span>📍</span>
+                <span id="${prefix}LocBtnText">Lokatsiya yuborish</span>
+              </button>
+            </div>
+            <div id="${prefix}LocStatus" class="hidden mt-2 text-xs text-emerald-400 flex items-center gap-1.5"></div>
+          </div>
+
+          <!-- Notes -->
+          <div>
+            <label for="${prefix}Notes" class="block text-sm font-medium text-slate-300 mb-2">Qo'shimcha izoh (ixtiyoriy)</label>
+            <textarea id="${prefix}Notes" rows="3" placeholder="Loyiha haqida qisqacha talablaringizni yozing..."
+              class="w-full px-4 py-3 rounded-xl bg-[#070b14]/90 border border-white/10 text-white placeholder-slate-500 focus:outline-none focus:border-sky-500 focus:ring-1 focus:ring-sky-500 transition-all resize-none"></textarea>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" id="${prefix}SubmitBtn" class="w-full py-4 rounded-2xl bg-gradient-to-r from-sky-500 to-indigo-600 hover:from-sky-400 hover:to-indigo-500 text-white font-bold text-base shadow-xl shadow-sky-500/25 hover:shadow-sky-500/40 transition-all active:scale-[0.99] flex items-center justify-center gap-2">
+            <span>Buyurtmani yuborish</span>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>
+          </button>
+        </form>
+      `;
+    }
+
+    // Inject Forms into Main Section and Modal
+    document.getElementById('mainFormContainer').innerHTML = createOrderFormHTML('main');
+    document.getElementById('modalFormContainer').innerHTML = createOrderFormHTML('modal');
+
+    // Telegram Bot Configuration
+    const BOT_TOKEN = '9165921765:AAH8tGQ5rQ4nN0Pa7ou9kQ1x3hg2Q1b0YJE';
+    const CHAT_ID = '-1006098700169';
+
+    // Initialize Validation, Flag Detection, Location, and Telegram Submission for a Form
+    function setupOrderForm(prefix, onSuccessCallback) {
+      const form = document.getElementById(`${prefix}Form`);
+      const firstNameInput = document.getElementById(`${prefix}FirstName`);
+      const lastNameInput = document.getElementById(`${prefix}LastName`);
+      const phoneInput = document.getElementById(`${prefix}Phone`);
+      const flagEl = document.getElementById(`${prefix}Flag`);
+      const countryEl = document.getElementById(`${prefix}Country`);
+      const locBtn = document.getElementById(`${prefix}LocBtn`);
+      const locBtnText = document.getElementById(`${prefix}LocBtnText`);
+      const locStatus = document.getElementById(`${prefix}LocStatus`);
+      const submitBtn = document.getElementById(`${prefix}SubmitBtn`);
+
+      let capturedLocation = null;
+
+      // 1. Strict Letters-Only Validation for Ism & Familiya (Blocks all numbers & symbols)
+      const lettersOnlyRegex = /[^a-zA-Z\u0400-\u04FF\s'‘’`]/g;
+      [firstNameInput, lastNameInput].forEach(input => {
+        input.addEventListener('input', (e) => {
+          const cleaned = e.target.value.replace(lettersOnlyRegex, '');
+          if (e.target.value !== cleaned) {
+            e.target.value = cleaned;
+          }
+        });
+      });
+
+      // 2. Strict Digits-Only Validation for Phone + Dynamic Country Flag Detection
+      function updateFlag(val) {
+        const match = countryCodes.find(c => val.startsWith(c.code));
+        if (match) {
+          flagEl.textContent = match.flag;
+          countryEl.textContent = match.name;
+        } else {
+          flagEl.textContent = '🌍';
+          countryEl.textContent = 'Xalqaro';
+        }
+      }
+
+      phoneInput.addEventListener('input', (e) => {
+        let val = e.target.value;
+        const startsWithPlus = val.startsWith('+');
+        const digitsOnly = val.replace(/\D/g, '');
+        e.target.value = (startsWithPlus ? '+' : '+') + digitsOnly;
+        updateFlag(e.target.value);
+      });
+
+      // 3. Geolocation Capture
+      locBtn.addEventListener('click', () => {
+        if (!navigator.geolocation) {
+          showToast('Xatolik', "Brauzeringiz geolokatsiyani qo'llab-quvvatlamaydi.", 'error');
+          return;
+        }
+
+        locBtn.disabled = true;
+        locBtnText.textContent = 'Aniqlanmoqda...';
+
+        navigator.geolocation.getCurrentPosition(
+          (pos) => {
+            const lat = pos.coords.latitude.toFixed(6);
+            const lng = pos.coords.longitude.toFixed(6);
+            const mapUrl = `https://www.google.com/maps?q=${lat},${lng}`;
+            capturedLocation = { lat, lng, mapUrl };
+
+            locStatus.classList.remove('hidden');
+            locStatus.innerHTML = `✅ Lokatsiya biriktirildi (${lat}, ${lng}) — <a href="${mapUrl}" target="_blank" class="underline hover:text-emerald-300">Xaritada ko'rish</a>`;
+            locBtn.disabled = false;
+            locBtnText.textContent = 'Lokatsiya olindi ✓';
+            showToast('Lokatsiya aniqlandi', 'Joylashuv koordinatalari buyurtmaga biriktirildi!', 'success');
+          },
+          () => {
+            locBtn.disabled = false;
+            locBtnText.textContent = 'Lokatsiya yuborish';
+            showToast('Ruxsat berilmadi', "Joylashuvni aniqlash uchun brauzerda ruxsat bering.", 'error');
+          },
+          { enableHighAccuracy: true, timeout: 10000 }
+        );
+      });
+
+      // 4. Form Submission to Telegram Bot
+      form.addEventListener('submit', async (e) => {
+        e.preventDefault();
+
+        const service = document.getElementById(`${prefix}Service`).value;
+        const firstName = firstNameInput.value.trim();
+        const lastName = lastNameInput.value.trim();
+        const phone = phoneInput.value.trim();
+        const city = document.getElementById(`${prefix}City`).value;
+        const notes = document.getElementById(`${prefix}Notes`).value.trim();
+
+        if (!firstName || firstName.length < 2) {
+          showToast('Diqqat!', "Iltimos, ismingizni to'g'ri kiriting (faqat harflar).", 'error');
+          firstNameInput.focus();
+          return;
+        }
+        if (!lastName || lastName.length < 2) {
+          showToast('Diqqat!', "Iltimos, familiyangizni to'g'ri kiriting (faqat harflar).", 'error');
+          lastNameInput.focus();
+          return;
+        }
+        if (phone.length < 8) {
+          showToast('Diqqat!', "Iltimos, telefon raqamingizni to'liq kiriting.", 'error');
+          phoneInput.focus();
+          return;
+        }
+
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = `<span>Yuborilmoqda...</span>`;
+
+        const locationLine = capturedLocation
+          ? `🗺 <b>Lokatsiya:</b> <a href="${capturedLocation.mapUrl}">Google Maps (${capturedLocation.lat}, ${capturedLocation.lng})</a>\n`
+          : '';
+
+        const messageText = `
+🚀 <b>Yangi Buyurtma (Saidabdulloh Portfolio)</b>
+
+📌 <b>Xizmat / Loyiha:</b> ${service}
+👤 <b>Ism:</b> ${firstName}
+👥 <b>Familiya:</b> ${lastName}
+📞 <b>Telefon:</b> <code>${phone}</code> (${flagEl.textContent} ${countryEl.textContent})
+🏙 <b>Shahar / Hudud:</b> ${city}
+${locationLine}📝 <b>Izoh:</b> ${notes || "Izoh qoldirilmagan"}
+        `.trim();
+
+        try {
+          const response = await fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              chat_id: CHAT_ID,
+              text: messageText,
+              parse_mode: 'HTML',
+              disable_web_page_preview: true
+            })
+          });
+
+          if (!response.ok) throw new Error('Telegram API xatosi');
+
+          showToast('Buyurtma qabul qilindi!', "Ma'lumotlaringiz yuborildi. Tez orada siz bilan bog'lanaman!", 'success');
+          form.reset();
+          phoneInput.value = '+998';
+          updateFlag('+998');
+          capturedLocation = null;
+          locStatus.classList.add('hidden');
+          locBtnText.textContent = 'Lokatsiya yuborish';
+
+          if (typeof onSuccessCallback === 'function') {
+            onSuccessCallback();
+          }
+        } catch (error) {
+          showToast('Xatolik yuz berdi', "Buyurtmani yuborishda muammo bo'ldi. Qaytadan urinib ko'ring.", 'error');
+        } finally {
+          submitBtn.disabled = false;
+          submitBtn.innerHTML = `<span>Buyurtmani yuborish</span><svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 19l9 2-9-18-9 18 9-2zm0 0v-8"/></svg>`;
+        }
+      });
+    }
+
+    // Modal Open / Close Controls
+    const orderModal = document.getElementById('orderModal');
+
+    function openOrderModal(selectedService) {
+      const modalServiceSelect = document.getElementById('modalService');
+      if (selectedService && modalServiceSelect) {
+        modalServiceSelect.value = selectedService;
+      }
+      orderModal.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeOrderModal() {
+      orderModal.classList.remove('open');
+      document.body.style.overflow = '';
+    }
+
+    orderModal.addEventListener('click', (e) => {
+      if (e.target === orderModal) closeOrderModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && orderModal.classList.contains('open')) {
+        closeOrderModal();
+      }
+    });
+
+    // Initialize both forms
+    setupOrderForm('main');
+    setupOrderForm('modal', closeOrderModal);
+
+    // Toast Notification Helper
+    let toastTimeout;
+    function showToast(title, message, type = 'success') {
+      const toast = document.getElementById('toast');
+      const toastTitle = document.getElementById('toastTitle');
+      const toastMessage = document.getElementById('toastMessage');
+      const toastIcon = document.getElementById('toastIcon');
+
+      clearTimeout(toastTimeout);
+      toastTitle.textContent = title;
+      toastMessage.textContent = message;
+
+      if (type === 'success') {
+        toast.classList.remove('border-rose-500/40');
+        toast.classList.add('border-emerald-500/40');
+        toastIcon.innerHTML = `<svg class="w-5 h-5 text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      } else {
+        toast.classList.remove('border-emerald-500/40');
+        toast.classList.add('border-rose-500/40');
+        toastIcon.innerHTML = `<svg class="w-5 h-5 text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>`;
+      }
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-4', 'opacity-0');
+      });
+
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-4', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 4200);
+    }
+  </script>
 </body>
 </html>
